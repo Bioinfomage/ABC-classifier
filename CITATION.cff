@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below, together with the original datasets. Developed for CSCI 6505 Machine Learning (Dalhousie University, Fall 2026)."
-title: "Generalisable classification of age-associated B cells across datasets, platforms and species"
+title: "An adaptive classifier for age-associated B cells: nine models under platform, condition and species shift in single-cell data"
 authors:
   - given-names: Kanmani
     affiliation: "Dalhousie University"

@@ -120,7 +120,7 @@ def part_bar(x, y, segs, w):
 
 
 # Stage 1
-x = stage_box(0, 1, "Train on Tabula Muris", "TMS")
+x = stage_box(0, 1, "Train on Tabula Muris Senis", "TMS")
 txt(x + 2.8, sy + 10.2, "Train: 6,434 cells (50% ABC)\nTest:  4,604 cells (17.5% ABC)", size=5.8)
 txt(x + 2.8, sy + 18.5, "Internal evaluation", size=5.8, weight="bold")
 txt(x + 2.8, sy + 22.4, "• 4-fold CV grouped by library\n• 4-fold CV by cell (inflation\n   check, primary model)\n"

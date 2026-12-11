@@ -25,6 +25,8 @@ folder. Script 10 additionally needs `pip install celltypist`.
 | 8 | `08_tms_age_sex.py` | True TMS age/sex (from `R/ML_allgenes_03_TMS_age_sex.R`); young vs aged check |
 | 9 | `09_stage5_abc_genes.py` | Stage 5 — ABC-associated genes per dataset (signature + model attribution) |
 | 10 | `10_benchmark_celltypist.py` | Head-to-head with CellTypist `Immune_All_Low` on the same test cells (`--human-full`: all human genes) |
+| 11 | `11_export_release.py` | Packages the trained models and the public training pool as a release zip (for GitHub Releases) |
+| — | `abc_predict_adapt.py` | **For users:** `predict` ABCs in your own data, or `adapt` the model with your labelled cells (stand-alone; needs only the release zip) |
 | F1 | `00_fig_study_design.py` | Figure 1 (study design) |
 
 Every stage is resumable: results are appended row by row to `../results/*.csv`, and re-running a

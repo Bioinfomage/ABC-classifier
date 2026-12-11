@@ -1,5 +1,8 @@
 # ABC-classifier: does a cell-type classifier still work on new data?
 
+**Paper:** *An adaptive classifier for age-associated B cells: nine models under platform, condition and
+species shift in single-cell data*
+
 **Kanmani**¹ and **Junting Ren**¹
 ¹ Dalhousie University, Halifax, Nova Scotia, Canada · CSCI 6505 Machine Learning, course project (Fall 2026)
 
@@ -81,7 +84,7 @@ dataset ("adaptation") and test again on cells no model has seen.*
 All numbers use gene set G1 (8,754 one-to-one orthologues). Full tables are in [`results/`](results/),
 figures in [`figures/`](figures/).
 
-**1. In-domain validation cannot choose a model.** All 9 models reach PR-AUC 0.987–0.998 on Tabula Muris;
+**1. In-domain validation cannot choose a model.** All 9 models reach PR-AUC 0.987–0.998 on Tabula Muris Senis;
 cross-validation grouped by library ≈ cross-validation by cell (primary model 0.997 vs 0.998), so there is
 no leakage between cells of one sample.
 
@@ -126,6 +129,48 @@ covers linear models only.
 
 ---
 
+## Use it on your own data, and help it grow
+
+**The goal is an ABC classifier that works on any transcriptomic dataset, whatever the tissue, disease,
+platform or species.** Our results show the way there: adding a small, labelled part of a new dataset
+("adaptation") improved ABC recognition on held-out samples of that dataset in both mouse tests, without losing
+accuracy on the original data. So the classifier is designed to keep learning: each new dataset makes the next
+version more general.
+
+**You are welcome to add your training set.** Because adaptation improves prediction, every labelled ABC
+dataset you contribute makes the model perform better on more kinds of data, for you and for the next user.
+A fixed, pre-trained tool cannot do this: on single-nucleus mouse data, CellTypist (the widely used
+pre-trained classifier with an ABC label) missed most ABCs, while our models found them.
+
+**More datasets also mean more biology.** Every dataset added gives its own ABC gene signature, so the
+collection shows which ABC genes are **conserved** across tissues, diseases, platforms and species (so far 23
+genes, including *Zeb2*, *Tbx21*, *Fcrl5* and *Zbtb32*, are shared by all four datasets) and which are
+**unique** to one setting.
+
+| You want to… | What to do |
+|---|---|
+| **Find ABCs in your data** (no labels needed) | Download the release zip from the [Releases page](../../releases), then run `python python/abc_predict_adapt.py predict --release ABC-classifier_release_v1 --input your_bcells.h5ad --sample-col donor --out my_run`. You get an ABC probability for every cell and the ABC % per sample. |
+| **Make it work better on your data** (you can label some ABCs) | Run `abc_predict_adapt.py adapt ...` with your labelled cells. It holds out part of your samples, shows the score **before vs after** adaptation, and saves an adapted model for your data. |
+| **Make it better for everyone** | Add `--add-to-pool` and share the report, or your data if public, through a [new dataset issue](../../issues/new/choose). Contributed datasets enter the next release (pool v2, v3 …). See [`CONTRIBUTING.md`](CONTRIBUTING.md). |
+
+**How it works.** Your data are converted to the classifier's 8,754 input genes automatically (mouse or human
+gene symbols; raw counts or log-normalised). Adaptation retrains the model on the public training pool
+(Tabula Muris Senis + the two mouse adaptation sets) plus your cells, with exactly the same settings as in the
+paper. With fewer than 200 labelled ABCs it uses logistic regression, otherwise the RBF SVM, following our
+results. Your data stay on your computer unless you choose to share them.
+
+**Good to know.** Restrict your data to B cells first. Labels made by protein (flow cytometry, CITE-seq) are
+best; cluster-based labels also work. Have at least 3 donors or mice, so the before/after test uses samples the
+model has never seen. The default 0.5 cut-off may need adjusting on new data; ranking cells by probability
+transfers more reliably. Use the scikit-learn version listed in the release's `manifest.json`, because saved
+models are tied to it.
+
+**Roadmap.** v1 (this release): 3 mouse datasets in the pool, cross-species tested on human blood.
+Next: more tissues (bone marrow, kidney, synovium), conditions (infection, vaccination, cancer), human training
+data with protein-defined ABCs, and domain-invariant models that need fewer labelled cells.
+
+---
+
 ## The data
 
 | Dataset | What it is | Role | Cells | How ABCs were labelled |
@@ -154,7 +199,7 @@ preprocessing and label definitions: [`docs/DATA.md`](docs/DATA.md).
 
 | Stage | Training | Testing |
 |---|---|---|
-| 1 | Tabula Muris train (6,434 cells, 50 % ABC) | Cross-validation grouped by library; cross-validation by cell; TMS test (4,604 cells) |
+| 1 | Tabula Muris Senis train (6,434 cells, 50 % ABC) | Cross-validation grouped by library; cross-validation by cell; TMS test (4,604 cells) |
 | 2 | + GSE334868 P2 (2 mice) | GSE334868 P1 (1 mouse) and P3 (2 mice), before vs after; TMS back-check |
 | 3 | + GSE307415 P2 (cumulative) | GSE307415 P1, P3; back-checks on GSE334868 and TMS |
 | 4 | — (test only) | Human cells: scores, false calls per B-cell subset, donor-level ABC % |
@@ -165,7 +210,7 @@ Adaptation was also run **domain-balanced** (each source dataset resampled to 50
 **Classifiers** (identical settings in every stage): logistic regression L2 (C = 0.003, primary, chosen by grid
 search on TMS cross-validation only), logistic regression L2 (C = 0.01), logistic regression L1, linear SVM
 (calibrated), RBF SVM on 50 principal components, k-nearest neighbours on 50 principal components, random
-forest, gradient boosting, multilayer perceptron (scikit-learn).
+forest, gradient boosting, multilayer perceptron (MLP; two hidden layers of 128 and 64 neurons) (scikit-learn).
 
 **Metrics:** PR-AUC (primary) and ROC-AUC; precision, recall and F1 at probability 0.5; stratified bootstrap
 95 % confidence intervals; models ranked by mean rank over the five external tests.
@@ -184,6 +229,7 @@ ABC-classifier/
 │   └── REPRODUCE.md     ← step-by-step instructions to rerun everything
 ├── R/                   preprocessing of each dataset (Seurat v5)
 ├── python/              building the inputs, training and testing all models, figures
+│   └── abc_predict_adapt.py   ← use the classifier on your own data / adapt it
 ├── features/            the gene lists used as model inputs (G1, G2, G3)
 ├── splits/              which cells were used for training, adaptation and testing
 ├── results/             every score and table (CSV)
@@ -221,18 +267,14 @@ versions in `environment.yml` and `R/sessionInfo_R.txt`.
 
 ## Contribute a dataset
 
-**The classifier gets better the more varied its training data are.** Adding a small, labelled part of a new
-dataset improved ABC recognition in held-out mice from that dataset, without losing accuracy on the original
-data. We welcome single-cell or single-nucleus datasets with annotated ABCs, especially from:
-
-- **other tissues** (blood, bone marrow, lymph nodes, kidney, synovium),
-- **other conditions** (autoimmunity, infection, vaccination, ageing, cancer),
-- **other lab methods** (10x 3′/5′, Multiome, CITE-seq, plate-based),
-- **humans**, with ABC / DN2 / atypical memory B-cell labels, ideally protein-based (flow cytometry or CITE-seq).
-
-Each new dataset serves twice: as an independent test of the current models, and as adaptation data for the
-next, more general version. Contributors are acknowledged here and in any resulting publication.
-**How:** open a [new dataset issue](../../issues/new/choose) or read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+We welcome single-cell or single-nucleus datasets with annotated ABCs, especially from **other tissues**
+(blood, bone marrow, lymph nodes, kidney, synovium), **other conditions** (autoimmunity, infection,
+vaccination, ageing, cancer), **other lab methods** (10x 3′/5′, Multiome, CITE-seq, plate-based) and
+**humans** (ABC / DN2 / atypical memory B cells, ideally protein-defined). Each dataset serves twice: as an
+independent test of the current models, and as adaptation data for the next, more general version.
+Contributors are acknowledged here and in any resulting publication.
+**How:** run the adaptation yourself with `abc_predict_adapt.py`, or send the data. Both routes are described in
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
