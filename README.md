@@ -35,7 +35,7 @@ Nine classifiers are compared under identical settings, with three pre-specified
 | Tabula Muris Senis | `s3://czb-tabula-muris-senis/10x` (Tabula Muris Consortium, 2020) | 10x scRNA-seq (3′), whole cells | Mouse spleen, healthy ageing, 1–30 months (5 F / 8 M libraries) | 11,038 B cells (13 libraries) | Clustering + marker genes | Training |
 | GSE334868 | GEO GSE334868 (SuperSeries GSE334870) | 10x Multiome, single nuclei | Mouse spleen, control, 4 months, 3 F / 2 M | 8,987 B nuclei (5 mice) | Cluster 9 (+ high-confidence subset) | External test 1 |
 | GSE307415 | GEO GSE307415 (Shirai et al., 2026) | 10x scRNA-seq (5′) + cell hashing | Mouse spleen, TLR7-induced lupus | 5,952 sorted cells | **FACS sort** (FoB / GCB / ABC / PB) | External test 2 |
-| Sound Life PBMC | *Source and accession to be confirmed* | 10x scRNA-seq | Human blood, 96 healthy donors, 25–65 y | 124,221 B cells | "B Atypical memory" annotation (+ marker-supported subset) | Cross-species test |
+| Sound Life PBMC | Allen Institute for Immunology, Sound Life cohort (Gong et al., 2025); B-cell subsets re-annotated by the authors | 10x scRNA-seq | Human blood, 96 healthy donors, 25–65 y | 124,221 B cells | "B Atypical memory" annotation (+ marker-supported subset) | Cross-species test |
 
 Full details — files used, preprocessing, label definitions and split design — are in
 [`docs/DATA.md`](docs/DATA.md).
@@ -77,22 +77,52 @@ stratified bootstrap 95 % confidence intervals.
 
 ---
 
-## Key results (summary)
+## Key results
 
-> Full tables: [`results/`](results/). Figures: [`figures/`](figures/).
+> Full tables: [`results/`](results/) · figures: [`figures/`](figures/) · course paper: CSCI 6505 (Fall 2026).
+> Main numbers below use gene set G1 (8,754 one-to-one orthologues).
 
-- **Internal validation saturates.** All 9 models × 3 gene sets reach PR-AUC 0.987–0.998 on
-  Tabula Muris; CV grouped by library ≈ CV by cell (primary model 0.997 vs 0.998), so internal
-  validation cannot discriminate between models.
-- **External performance drops, and all shared genes transfer best.** On unseen GSE334868 mice,
-  the primary model reaches ROC-AUC 0.946 (G1) vs 0.931 (G2) vs 0.923 (G3) before adaptation.
-- **Adaptive training helps linear, kernel and neural models without cost on the original data.**
-  Primary model, GSE334868 P3: ROC-AUC 0.946 → 0.965 with precision maintained (0.96 → 0.97);
-  TMS test unchanged (PR-AUC ≈ 0.99).
-- **Flexible models learn a platform shortcut.** Without per-dataset balancing, random forest
-  and kNN predict almost no ABCs in nuclei after adaptation (recall → 0), because nuclei were
-  97 % non-ABC in the adaptation data.
-- *Stage 3, Stage 4 (human) and Stage 5 (genes): results to be added.*
+**1. In-domain validation cannot choose a model.** All 9 models reach PR-AUC 0.987–0.998 on Tabula
+Muris; CV grouped by library ≈ CV by cell (primary model 0.997 vs 0.998).
+
+**2. Which model to use depends on whether you have labelled target cells**
+(`results/model_ranking_primary.csv`, `figures/Fig_model_heatmap_G1`):
+
+| Scenario | Best model | Evidence (5 external tests) |
+|---|---|---|
+| No target labels (trained on TMS only) | **Logistic regression L2, C = 0.003** (pre-specified) | mean rank 2.0, mean PR-AUC 0.585, no failures |
+| A few hundred labelled target cells added | **RBF-kernel SVM** (50 PCs) | mean rank 1.2, mean PR-AUC 0.705, best or tied-best on 5/5 tests, no failures |
+| Domain-balanced adaptation | Logistic regression L2 | mean rank 2.6 (RBF SVM drops to 7th) |
+| Avoid when target ABCs are few | Random forest, kNN | learn a platform shortcut (recall → 0 on nuclei) |
+
+**3. Adaptation helps without forgetting, but can transfer negatively between targets.**
+GSE334868 P3: primary 0.63 → 0.70, RBF SVM 0.16 → 0.76. GSE307415 P3 (497 target ABCs): all nine
+models improve (primary 0.79 → 0.88; gradient boosting 0.70 → 0.91). TMS test stays at PR-AUC 0.99
+at every stage. Adding GSE307415 lowers GSE334868 P1 for some models (primary 0.54 → 0.44).
+
+**4. Shortcut learning.** Adaptation nuclei were 97 % non-ABC vs 50 % ABC in TMS, so random forest
+and kNN learned "nucleus → non-ABC". Domain-balanced resampling does not fix this (kNN → chance).
+
+**5. Cross-species transfer works but is bounded.** Human B cells (6.2 % ABC): best PR-AUC 0.396
+(adapted RBF SVM, ROC-AUC 0.83, 6.4× chance); donor-level ABC fraction tracked with r up to 0.77.
+G1 beats G2 for every model on human. The 0.5 threshold does not transfer (re-estimate it on new data).
+
+**6. Few features transfer** (`results/stage5/`, `figures/Fig_stage5_abc_genes`). 141–830 ABC-up
+genes per dataset, but only 23 are up in all four, including *Zeb2*, *Tbx21*, *Fcrl5* and *Zbtb32*;
+*Fcer2a* (CD23) is down in all four. Dataset-specific genes reflect the shift (long nuclear genes in
+single-nucleus data; an inflammatory/myeloid-like programme in sorted lupus ABCs). These gene lists are
+hypothesis-generating, not validated markers.
+
+**7. Comparison with an atlas classifier on mouse data** (`python/10_benchmark_celltypist.py`).
+CellTypist's ABC class sits in its human `Immune_All_Low` model, the only off-the-shelf option for mouse
+data. On identical mouse test cells it reaches PR-AUC 0.08–0.11 (single nuclei) and 0.55–0.57 (lupus),
+labelling most true ABCs as naive B cells, versus 0.50–0.79 for our source-only primary model and 0.56–0.91
+for the adapted RBF SVM. (On human cells, its training species, CellTypist scores 0.605; the comparison is
+therefore restricted to mouse data, the domain our models are trained for.)
+
+**Limitations.** Reference labels come from clustering or sorting; GSE307415 was split by cell (its
+adaptation gains may be optimistic); one split per dataset; 99.4 % of TMS training ABCs come from aged
+mice; gene attribution covers linear models only.
 
 ---
 
@@ -113,7 +143,7 @@ ABC-classifier/
 ├── features/                # gene-set lists (G1, G2, G3; G1 human symbols)
 ├── splits/                  # cell IDs of every train / adapt / test part
 ├── results/                 # all metrics (CSV) and logs
-└── figures/                 # paper figures (PDF, 600-dpi PNG and TIFF)
+└── figures/                 # paper figures (vector PDF + 600-dpi PNG)
 ```
 
 Raw and processed expression data are **not** stored in this repository (size limits);
@@ -124,7 +154,7 @@ see [`docs/DATA.md`](docs/DATA.md) for download instructions.
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/ABC-classifier.git
+git clone https://github.com/Bioinfomage/ABC-classifier.git
 cd ABC-classifier
 conda env create -f environment.yml
 conda activate abc-classifier
@@ -133,7 +163,8 @@ conda activate abc-classifier
 Then follow [`docs/REPRODUCE.md`](docs/REPRODUCE.md). In short:
 R preprocessing → `python/01_build_matrices.py` → `02_stage1_TMS.py` → `03_stage2_GSE334868.py`
 → `03b_stage2_domain_balanced.py` → `04_stage3_GSE307415.py` → `05_stage4_human.py`
-→ figure scripts. All paths are set in `python/abc_config.py`; all stages are resumable.
+→ `06_model_ranking.py` → `07_roc_pr_curves.py` → `08_tms_age_sex.py` → `09_stage5_abc_genes.py`
+→ `10_benchmark_celltypist.py` (needs `pip install celltypist`). All paths are set in `python/abc_config.py`; all stages are resumable.
 
 ---
 
@@ -182,9 +213,8 @@ Code: MIT License (see [`LICENSE`](LICENSE)). Data remain under the terms of the
 
 ## Acknowledgements
 
-This project was carried out by Kanmani and Junting Ren for **CSCI 6505 Machine Learning** (Fall 2026),
-Faculty of Computer Science, Dalhousie University, taught by **Dr. Thomas Trappenberg**.
-
-Laboratory for Cancer Biology, Metabolism and Immunotherapy (Dr. Shashi Gujar), Department of
-Pathology, Dalhousie University. Public data from the Tabula Muris Consortium, the Icahn School
-of Medicine at Mount Sinai (GSE334868), Osaka University (GSE307415) and the Sound Life cohort.
+This project was carried out for **CSCI 6505 Machine Learning** (Fall 2026), Faculty of Computer
+Science, Dalhousie University, taught by **Dr. Thomas Trappenberg**. It also supports one of the research
+focuses of the Laboratory for Cancer Biology, Metabolism and Immunotherapy (**Dr. Shashi Gujar**),
+Department of Pathology, Dalhousie University. Public data from the Tabula Muris Consortium, the Icahn
+School of Medicine at Mount Sinai (GSE334868), Osaka University (GSE307415) and the Sound Life cohort.

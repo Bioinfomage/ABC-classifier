@@ -47,7 +47,12 @@ The export script checks that the exported Tabula Muris values are identical to 
 | `python/03b_stage2_domain_balanced.py` | Stage 2 with domain-balanced adaptation | ~30 min |
 | `python/04_stage3_GSE307415.py` | Stage 3: five model versions on GSE307415 P1/P3 + back-checks | ~1.5–2 h |
 | `python/05_stage4_human.py` | Stage 4: human cross-species test, subset false calls, donor ABC % vs age | ~1.5–2 h |
-| `python/run_remaining_overnight.py` | Runs Stage 2 → 2b → 3 → 4 unattended, with a log file | — |
+| `python/run_ml_pipeline.py` | Runs Stage 2 → 2b → 3 → 4 unattended, with a log file | ~3.7 h total |
+| `python/06_model_ranking.py` | Model ranking over five external tests; heatmaps; before/after plots | < 1 min |
+| `python/07_roc_pr_curves.py` | ROC / PR curves from saved predictions | ~5–10 min |
+| `R/ML_allgenes_03_TMS_age_sex.R` → `python/08_tms_age_sex.py` | True TMS age/sex; young vs aged check | ~3 min |
+| `python/09_stage5_abc_genes.py` | Stage 5: ABC-associated genes per dataset | ~3 min |
+| `python/10_benchmark_celltypist.py` (+ `--human-full`) | CellTypist baseline on the same test cells (`pip install celltypist`) | ~3 min |
 | `python/00_fig_study_design.py` | Figure 1 (study design) | < 1 min |
 
 Every stage script is **resumable**: results are appended row by row to `results/*.csv`; re-running
@@ -62,10 +67,11 @@ metrics, bootstrap CI, results writing), `abc_plotstyle.py` (figure style).
 
 | Folder | Content | In repository |
 |---|---|---|
-| `results/` | `stage{1..4}_results.csv` (all metrics + 95 % CI), donor-level and subset tables, `dataset_split_summary.csv`, `build_manifest.json`, logs | ✅ |
+| `results/` | `stage{1..4}_results.csv` (all metrics + 95 % CI), `model_ranking_*.csv/.tex`, `curve_auc_summary.csv`, `tms_*_age_sex.csv`, `benchmark_celltypist.csv`, `stage5/` gene tables, subset table, `dataset_split_summary.csv`, `build_manifest.json`, `pipeline_log.txt` | ✅ |
 | `splits/` | Cell IDs of every part | ✅ |
 | `features/` | Gene-set lists and orthologue table | ✅ |
-| `figures/` | PDF + 600-dpi PNG/TIFF | ✅ |
+| `figures/` | Vector PDF + 600-dpi PNG | ✅ |
+| `results/stage4_donor_level.csv`, human cell IDs | Per-donor age/sex and cell IDs of the controlled-access Sound Life cohort | ❌ (controlled access) |
 | `ML_allgenes/processed/models/` | Fitted models (`.joblib`) | ❌ (size) |
 | `ML_allgenes/processed/predictions/` | Per-cell predictions | ❌ (size) — available on request |
 
@@ -73,6 +79,7 @@ metrics, bootstrap CI, results writing), `abc_plotstyle.py` (figure style).
 
 ## Notes
 
-- Spyder users: run long stages in their own console; use `matplotlib.use("Agg")` in figure
-  scripts to avoid backend crashes.
+- Spyder users: run figure scripts from Anaconda Prompt (`python python\07_roc_pr_curves.py`);
+  Spyder's console can crash while saving 600-dpi figures. TIFF output is off by default because
+  LZW-compressed TIFF crashes some Anaconda builds on Windows.
 - Windows: module file names are case-sensitive for Python imports (`abc_config.py`, lower case).

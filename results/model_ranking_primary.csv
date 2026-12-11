@@ -1,0 +1,82 @@
+gene_set,scenario,label_set,model,n_tests,of_tests,mean_PR_AUC,mean_ROC_AUC,mean_lift,worst_lift,sd_PR_AUC,mean_rank,n_tied_best,n_failures,failed_on,overall_rank
+G1,adapted,primary,RBF_SVM_PCA50,5,5,0.705,0.93,12.133,3.605,0.199,1.2,5,0,,1
+G1,adapted,primary,LogReg_L2_C0.003,5,5,0.653,0.911,11.129,3.505,0.229,3.8,4,0,,2
+G1,adapted,primary,GradientBoosting,5,5,0.599,0.897,8.764,3.598,0.265,4.4,3,0,,3
+G1,adapted,primary,LogReg_L2_C0.01,5,5,0.647,0.907,10.994,3.495,0.236,5.0,4,0,,4
+G1,adapted,primary,MLP,5,5,0.628,0.901,10.251,3.514,0.248,5.2,4,0,,5
+G1,adapted,primary,LogReg_L1,5,5,0.63,0.907,10.085,3.45,0.204,5.6,3,0,,6
+G1,adapted,primary,RandomForest,5,5,0.587,0.905,8.637,3.461,0.242,5.6,3,3,GSE334868 P1; GSE334868 P3; Human PBMC,7
+G1,adapted,primary,LinearSVM,5,5,0.636,0.892,10.808,3.418,0.228,6.6,3,0,,8
+G1,adapted,primary,kNN_PCA50,5,5,0.508,0.8,6.005,3.422,0.3,7.6,1,2,GSE334868 P1; GSE334868 P3,9
+G1,adapted_db,primary,LogReg_L2_C0.003,5,5,0.659,0.913,11.327,3.509,0.229,2.6,4,0,,1
+G1,adapted_db,primary,LogReg_L2_C0.01,5,5,0.651,0.909,11.11,3.501,0.236,3.6,4,0,,2
+G1,adapted_db,primary,LogReg_L1,5,5,0.642,0.913,10.342,3.49,0.209,3.6,5,0,,3
+G1,adapted_db,primary,GradientBoosting,5,5,0.609,0.907,9.036,3.594,0.255,4.2,4,0,,4
+G1,adapted_db,primary,RandomForest,5,5,0.621,0.92,9.736,3.467,0.226,4.6,4,3,GSE334868 P1; GSE334868 P3; Human PBMC,5
+G1,adapted_db,primary,LinearSVM,5,5,0.629,0.898,10.609,3.438,0.24,5.4,4,0,,6
+G1,adapted_db,primary,RBF_SVM_PCA50,5,5,0.626,0.904,10.248,3.395,0.217,5.6,4,0,,7
+G1,adapted_db,primary,MLP,5,5,0.594,0.888,9.291,3.279,0.259,6.4,4,1,GSE334868 P1,8
+G1,adapted_db,primary,kNN_PCA50,5,5,0.359,0.695,2.092,0.998,0.368,9.0,0,2,GSE334868 P1; GSE334868 P3,9
+G1,out_of_box,primary,LogReg_L2_C0.003,5,5,0.585,0.874,10.067,3.089,0.204,2.0,4,0,,1
+G1,out_of_box,primary,LogReg_L2_C0.01,5,5,0.571,0.869,9.74,3.065,0.208,3.4,4,0,,2
+G1,out_of_box,primary,RandomForest,5,5,0.533,0.869,8.045,3.04,0.217,4.2,4,1,Human PBMC,3
+G1,out_of_box,primary,RBF_SVM_PCA50,5,5,0.459,0.847,5.205,3.07,0.264,5.0,3,2,GSE334868 P1; GSE334868 P3,4
+G1,out_of_box,primary,LinearSVM,5,5,0.547,0.856,9.296,2.864,0.214,5.2,4,0,,5
+G1,out_of_box,primary,LogReg_L1,5,5,0.535,0.87,8.408,2.912,0.163,5.4,4,2,GSE334868 P1; Human PBMC,6
+G1,out_of_box,primary,kNN_PCA50,5,5,0.478,0.838,6.538,2.956,0.222,5.8,3,0,,7
+G1,out_of_box,primary,GradientBoosting,5,5,0.502,0.849,7.93,2.793,0.183,6.6,3,1,Human PBMC,8
+G1,out_of_box,primary,MLP,5,5,0.468,0.822,6.637,2.877,0.231,7.4,3,0,,9
+G2,adapted,primary,RBF_SVM_PCA50,5,5,0.664,0.909,11.214,3.539,0.23,1.6,4,0,,1
+G2,adapted,primary,LogReg_L2_C0.003,5,5,0.62,0.9,10.278,3.458,0.243,3.6,4,0,,2
+G2,adapted,primary,GradientBoosting,5,5,0.591,0.892,8.776,3.541,0.264,4.4,4,0,,3
+G2,adapted,primary,LogReg_L1,5,5,0.614,0.902,9.743,3.425,0.213,5.0,5,0,,4
+G2,adapted,primary,LogReg_L2_C0.01,5,5,0.604,0.89,9.888,3.043,0.254,5.4,4,0,,5
+G2,adapted,primary,RandomForest,5,5,0.6,0.91,9.225,3.419,0.232,5.4,4,3,GSE334868 P1; GSE334868 P3; Human PBMC,6
+G2,adapted,primary,kNN_PCA50,5,5,0.493,0.804,5.511,3.442,0.316,6.0,2,1,GSE334868 P1,7
+G2,adapted,primary,LinearSVM,5,5,0.602,0.881,9.949,3.296,0.243,6.4,3,0,,8
+G2,adapted,primary,MLP,5,5,0.579,0.88,9.142,2.707,0.262,7.2,3,0,,9
+G2,adapted_db,primary,LogReg_L2_C0.003,5,5,0.622,0.901,10.319,3.412,0.25,3.2,4,0,,1
+G2,adapted_db,primary,LogReg_L1,5,5,0.628,0.91,9.916,3.477,0.213,3.2,5,0,,2
+G2,adapted_db,primary,GradientBoosting,5,5,0.603,0.898,8.951,3.561,0.254,3.6,4,0,,3
+G2,adapted_db,primary,RBF_SVM_PCA50,5,5,0.596,0.888,9.12,3.486,0.248,4.0,4,1,GSE334868 P1,4
+G2,adapted_db,primary,RandomForest,5,5,0.596,0.914,9.079,3.453,0.243,4.6,4,1,GSE334868 P1,5
+G2,adapted_db,primary,LogReg_L2_C0.01,5,5,0.608,0.891,9.991,3.035,0.256,5.0,4,0,,6
+G2,adapted_db,primary,LinearSVM,5,5,0.594,0.886,9.629,3.11,0.253,5.6,4,0,,7
+G2,adapted_db,primary,MLP,5,5,0.554,0.873,8.042,3.035,0.273,6.8,3,0,,8
+G2,adapted_db,primary,kNN_PCA50,5,5,0.377,0.716,2.28,0.998,0.374,9.0,0,2,GSE334868 P1; GSE334868 P3,9
+G2,out_of_box,primary,RBF_SVM_PCA50,5,5,0.557,0.824,9.06,3.046,0.19,2.2,4,0,,1
+G2,out_of_box,primary,RandomForest,5,5,0.558,0.869,9.011,3.065,0.203,2.4,4,0,,2
+G2,out_of_box,primary,LogReg_L2_C0.003,5,5,0.545,0.855,9.185,2.965,0.213,3.0,4,1,Human PBMC,3
+G2,out_of_box,primary,LogReg_L1,5,5,0.537,0.872,8.571,2.914,0.165,4.4,5,1,Human PBMC,4
+G2,out_of_box,primary,LogReg_L2_C0.01,5,5,0.511,0.84,8.372,2.609,0.214,5.4,4,0,,5
+G2,out_of_box,primary,GradientBoosting,5,5,0.494,0.848,7.53,2.883,0.203,6.4,4,0,,6
+G2,out_of_box,primary,kNN_PCA50,5,5,0.489,0.828,7.316,2.898,0.218,6.4,4,0,,7
+G2,out_of_box,primary,LinearSVM,5,5,0.479,0.827,7.647,2.22,0.216,7.4,3,0,,8
+G2,out_of_box,primary,MLP,5,5,0.482,0.818,7.414,2.172,0.232,7.4,4,0,,9
+G3,adapted,primary,LogReg_L2_C0.003,4,4,0.745,0.942,12.354,3.571,0.17,2.25,4,0,,1
+G3,adapted,primary,RBF_SVM_PCA50,4,4,0.787,0.937,13.961,3.542,0.13,2.75,4,0,,2
+G3,adapted,primary,LogReg_L2_C0.01,4,4,0.722,0.935,11.603,3.557,0.187,4.0,4,0,,3
+G3,adapted,primary,GradientBoosting,4,4,0.682,0.938,9.887,3.605,0.239,4.5,3,0,,4
+G3,adapted,primary,MLP,4,4,0.701,0.926,10.806,3.54,0.214,4.75,3,0,,5
+G3,adapted,primary,RandomForest,4,4,0.694,0.935,10.608,3.558,0.207,5.0,3,2,GSE334868 P1; GSE334868 P3,6
+G3,adapted,primary,LinearSVM,4,4,0.691,0.917,10.755,3.492,0.201,6.75,3,0,,7
+G3,adapted,primary,LogReg_L1,4,4,0.693,0.928,11.02,3.454,0.181,7.0,2,0,,8
+G3,adapted,primary,kNN_PCA50,4,4,0.648,0.878,9.129,3.495,0.248,8.0,2,0,,9
+G3,adapted_db,primary,LogReg_L2_C0.003,4,4,0.762,0.947,12.95,3.575,0.153,2.0,4,0,,1
+G3,adapted_db,primary,LogReg_L2_C0.01,4,4,0.739,0.94,12.178,3.558,0.171,3.25,4,0,,2
+G3,adapted_db,primary,RandomForest,4,4,0.736,0.947,12.12,3.553,0.172,4.0,4,1,GSE334868 P1,3
+G3,adapted_db,primary,GradientBoosting,4,4,0.706,0.945,10.614,3.656,0.224,4.0,4,0,,4
+G3,adapted_db,primary,MLP,4,4,0.701,0.926,10.793,3.55,0.212,5.25,4,0,,5
+G3,adapted_db,primary,RBF_SVM_PCA50,4,4,0.688,0.924,10.305,3.575,0.226,5.5,4,0,,6
+G3,adapted_db,primary,LogReg_L1,4,4,0.719,0.936,11.732,3.502,0.171,6.0,3,0,,7
+G3,adapted_db,primary,LinearSVM,4,4,0.71,0.932,11.355,3.511,0.19,6.0,4,0,,8
+G3,adapted_db,primary,kNN_PCA50,4,4,0.451,0.722,2.426,1.277,0.412,9.0,0,2,GSE334868 P1; GSE334868 P3,9
+G3,out_of_box,primary,RandomForest,4,4,0.646,0.896,11.408,2.899,0.125,1.5,4,0,,1
+G3,out_of_box,primary,RBF_SVM_PCA50,4,4,0.625,0.849,10.624,2.891,0.134,2.0,4,0,,2
+G3,out_of_box,primary,kNN_PCA50,4,4,0.584,0.865,9.273,2.873,0.176,3.5,4,0,,3
+G3,out_of_box,primary,LogReg_L1,4,4,0.569,0.875,9.814,2.635,0.1,4.0,3,0,,4
+G3,out_of_box,primary,GradientBoosting,4,4,0.532,0.847,8.875,2.491,0.119,5.75,1,0,,5
+G3,out_of_box,primary,LogReg_L2_C0.003,4,4,0.523,0.854,8.279,2.591,0.142,5.75,1,0,,6
+G3,out_of_box,primary,MLP,4,4,0.481,0.841,5.84,2.82,0.237,6.5,2,0,,7
+G3,out_of_box,primary,LogReg_L2_C0.01,4,4,0.458,0.831,6.857,2.38,0.148,7.75,1,0,,8
+G3,out_of_box,primary,LinearSVM,4,4,0.452,0.814,6.859,2.312,0.144,8.25,1,0,,9

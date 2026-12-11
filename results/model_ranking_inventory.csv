@@ -1,0 +1,60 @@
+source_file,stage,train,eval,test,labels,test_n,version,label_set,scenario,n_rows
+stage1_results.csv,1_TMS,TMS_train,CV_grouped_by_library,,,,,primary,,27
+stage1_results.csv,1_TMS,TMS_train,CV_stratified_by_cell,,,,,primary,,3
+stage1_results.csv,1_TMS,TMS_train,TMS_test,,,,,primary,,27
+stage2_results.csv,2_GSE334868,TMS,before,GSE334868_P1,cluster,GSE334868 P1,stage1_model,primary,out_of_box,27
+stage2_results.csv,2_GSE334868,TMS,before,GSE334868_P1,highconf,GSE334868 P1,stage1_model,highconf,out_of_box,27
+stage2_results.csv,2_GSE334868,TMS,before,GSE334868_P3,cluster,GSE334868 P3,stage1_model,primary,out_of_box,27
+stage2_results.csv,2_GSE334868,TMS,before,GSE334868_P3,highconf,GSE334868 P3,stage1_model,highconf,out_of_box,27
+stage2_results.csv,2_GSE334868,TMS,before,TMS_test,cluster,,stage1_model,primary,,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2,after,GSE334868_P1,cluster,GSE334868 P1,stage2_model,primary,adapted,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2,after,GSE334868_P1,highconf,GSE334868 P1,stage2_model,highconf,adapted,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2,after,GSE334868_P3,cluster,GSE334868 P3,stage2_model,primary,adapted,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2,after,GSE334868_P3,highconf,GSE334868 P3,stage2_model,highconf,adapted,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2,after,TMS_test,cluster,,stage2_model,primary,,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2 (domain-balanced),after_domain_balanced,GSE334868_P1,cluster,GSE334868 P1,stage2db_model,primary,adapted_db,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2 (domain-balanced),after_domain_balanced,GSE334868_P1,highconf,GSE334868 P1,stage2db_model,highconf,adapted_db,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2 (domain-balanced),after_domain_balanced,GSE334868_P3,cluster,GSE334868 P3,stage2db_model,primary,adapted_db,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2 (domain-balanced),after_domain_balanced,GSE334868_P3,highconf,GSE334868 P3,stage2db_model,highconf,adapted_db,27
+stage2_results.csv,2_GSE334868,TMS+GSE334868_P2 (domain-balanced),after_domain_balanced,TMS_test,cluster,,stage2db_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS,stage1_model,GSE307415_P1,sorted,GSE307415 P1,stage1_model,primary,out_of_box,27
+stage3_results.csv,3_GSE307415,TMS,stage1_model,GSE307415_P3,sorted,GSE307415 P3,stage1_model,primary,out_of_box,27
+stage3_results.csv,3_GSE307415,TMS,stage1_model,GSE334868_P1,cluster,GSE334868 P1,stage1_model,primary,out_of_box,27
+stage3_results.csv,3_GSE307415,TMS,stage1_model,GSE334868_P1,highconf,GSE334868 P1,stage1_model,highconf,out_of_box,27
+stage3_results.csv,3_GSE307415,TMS,stage1_model,GSE334868_P3,cluster,GSE334868 P3,stage1_model,primary,out_of_box,27
+stage3_results.csv,3_GSE307415,TMS,stage1_model,GSE334868_P3,highconf,GSE334868 P3,stage1_model,highconf,out_of_box,27
+stage3_results.csv,3_GSE307415,TMS,stage1_model,TMS_test,cluster,,stage1_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2,stage2_model,GSE307415_P1,sorted,GSE307415 P1,stage2_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2,stage2_model,GSE307415_P3,sorted,GSE307415 P3,stage2_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2,stage2_model,GSE334868_P1,cluster,GSE334868 P1,stage2_model,primary,adapted,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2,stage2_model,GSE334868_P1,highconf,GSE334868 P1,stage2_model,highconf,adapted,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2,stage2_model,GSE334868_P3,cluster,GSE334868 P3,stage2_model,primary,adapted,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2,stage2_model,GSE334868_P3,highconf,GSE334868 P3,stage2_model,highconf,adapted,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2,stage2_model,TMS_test,cluster,,stage2_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2 (domain-balanced),stage2db_model,GSE307415_P1,sorted,GSE307415 P1,stage2db_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2 (domain-balanced),stage2db_model,GSE307415_P3,sorted,GSE307415 P3,stage2db_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2 (domain-balanced),stage2db_model,GSE334868_P1,cluster,GSE334868 P1,stage2db_model,primary,adapted_db,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2 (domain-balanced),stage2db_model,GSE334868_P1,highconf,GSE334868 P1,stage2db_model,highconf,adapted_db,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2 (domain-balanced),stage2db_model,GSE334868_P3,cluster,GSE334868 P3,stage2db_model,primary,adapted_db,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2 (domain-balanced),stage2db_model,GSE334868_P3,highconf,GSE334868 P3,stage2db_model,highconf,adapted_db,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2 (domain-balanced),stage2db_model,TMS_test,cluster,,stage2db_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2,stage3_model,GSE307415_P1,sorted,GSE307415 P1,stage3_model,primary,adapted,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2,stage3_model,GSE307415_P3,sorted,GSE307415 P3,stage3_model,primary,adapted,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2,stage3_model,GSE334868_P1,cluster,GSE334868 P1,stage3_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2,stage3_model,GSE334868_P1,highconf,GSE334868 P1,stage3_model,highconf,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2,stage3_model,GSE334868_P3,cluster,GSE334868 P3,stage3_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2,stage3_model,GSE334868_P3,highconf,GSE334868 P3,stage3_model,highconf,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2,stage3_model,TMS_test,cluster,,stage3_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,GSE307415_P1,sorted,GSE307415 P1,stage3db_model,primary,adapted_db,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,GSE307415_P3,sorted,GSE307415 P3,stage3db_model,primary,adapted_db,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,GSE334868_P1,cluster,GSE334868 P1,stage3db_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,GSE334868_P1,highconf,GSE334868 P1,stage3db_model,highconf,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,GSE334868_P3,cluster,GSE334868 P3,stage3db_model,primary,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,GSE334868_P3,highconf,GSE334868 P3,stage3db_model,highconf,,27
+stage3_results.csv,3_GSE307415,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,TMS_test,cluster,,stage3db_model,primary,,27
+stage4_results.csv,4_Human,TMS,stage1_model,Human_SoundLife,annotation,Human PBMC,stage1_model,primary,out_of_box,18
+stage4_results.csv,4_Human,TMS,stage1_model,Human_SoundLife,highconf,Human PBMC,stage1_model,highconf,out_of_box,18
+stage4_results.csv,4_Human,TMS+GSE334868_P2+GSE307415_P2,stage3_model,Human_SoundLife,annotation,Human PBMC,stage3_model,primary,adapted,18
+stage4_results.csv,4_Human,TMS+GSE334868_P2+GSE307415_P2,stage3_model,Human_SoundLife,highconf,Human PBMC,stage3_model,highconf,adapted,18
+stage4_results.csv,4_Human,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,Human_SoundLife,annotation,Human PBMC,stage3db_model,primary,adapted_db,18
+stage4_results.csv,4_Human,TMS+GSE334868_P2+GSE307415_P2 (domain-balanced),stage3db_model,Human_SoundLife,highconf,Human PBMC,stage3db_model,highconf,adapted_db,18

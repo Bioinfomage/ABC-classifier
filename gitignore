@@ -46,3 +46,8 @@ desktop.ini
 !features/*.txt
 !features/*.csv
 !figures/*
+
+# ---- Controlled-access human cohort: never publish donor-level data or cell IDs ----
+results/stage4_donor_level.csv
+splits/*Human*
+splits/*human*

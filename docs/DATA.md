@@ -98,7 +98,7 @@ classifier's RNA features).
 
 | Item | Detail |
 |---|---|
-| Source | *To be confirmed (Sound Life cohort; file `SoundLife_reannotated.h5ad`)* |
+| Source | Allen Institute for Immunology, Sound Life cohort (Gong et al., 2025, *Nature*); **controlled access** (not redistributed here). B-cell subsets re-annotated by the authors (`SoundLife_reannotated.h5ad`) |
 | Cohort | 96 healthy donors, age 25–65 years (904,918 cells female / 705,719 male in the full file) |
 | Cells used | 124,221 B cells (all B subsets except plasma cells; "Bad quality" excluded) |
 | Expression | `.X` verified as log1p(counts / total × 10,000) over all 33,538 genes |
@@ -107,7 +107,8 @@ classifier's RNA features).
 
 Human genes were mapped to mouse genes with the one-to-one orthologue table in
 `features/` (built by `R/shared/ML_allgenes_02_orthologs.R`). The human data were used for
-**testing only**.
+**testing only**. Because the cohort is controlled-access, donor-level tables and cell identifiers are not
+included in this repository.
 
 ---
 
@@ -139,3 +140,15 @@ G1 and G2 are complete in all datasets.
 
 GSE334868 is split **by mouse**; GSE307415 is one pooled library and is split **by cell**
 (its held-out results are therefore optimistic relative to GSE334868).
+
+---
+
+## 7. External baseline: CellTypist
+
+| Item | Detail |
+|---|---|
+| Tool | CellTypist 1.7.1 (Domínguez Conde et al., 2022, *Science*) |
+| Model | `Immune_All_Low.pkl`: 98 human immune cell types, 6,639 features; ABC class = "Age-associated B cells" |
+| Input | The same test cells and labels as our models; log1p counts per 10,000 (mouse genes mapped to human one-to-one orthologues, as in CellTypist's own model conversion) |
+| Feature coverage | Mouse data: 3,157 / 6,639 features (48 %, same gene space as our models); human, all genes: 5,967 / 6,639 |
+| Script / output | `python/10_benchmark_celltypist.py` → `results/benchmark_celltypist.csv` |

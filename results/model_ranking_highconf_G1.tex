@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{r}{mean_PR_AUC} & \multicolumn{3}{r}{mean_rank} & \multicolumn{3}{r}{n_failures} \\
+scenario & adapted & adapted_db & out_of_box & adapted & adapted_db & out_of_box & adapted & adapted_db & out_of_box \\
+\midrule
+LogReg L2 (C=0.003)* & 0.626 & 0.643 & 0.564 & 3.667 & 3.667 & 2.667 & 0.000 & 0.000 & 0.000 \\
+LogReg L2 (C=0.01) & 0.616 & 0.632 & 0.537 & 5.000 & 4.667 & 4.000 & 0.000 & 0.000 & 0.000 \\
+LogReg L1 & 0.636 & 0.731 & 0.561 & 5.000 & 1.333 & 4.000 & 0.000 & 0.000 & 2.000 \\
+Linear SVM & 0.619 & 0.606 & 0.492 & 5.667 & 6.000 & 5.333 & 0.000 & 0.000 & 0.000 \\
+RBF SVM & 0.723 & 0.587 & 0.223 & 1.333 & 6.000 & 6.333 & 0.000 & 0.000 & 2.000 \\
+kNN & 0.370 & 0.046 & 0.391 & 7.667 & 9.000 & 6.333 & 1.000 & 2.000 & 0.000 \\
+Random forest & 0.579 & 0.626 & 0.486 & 6.333 & 4.333 & 4.667 & 3.000 & 2.000 & 1.000 \\
+Gradient boosting & 0.673 & 0.713 & 0.550 & 3.000 & 2.000 & 3.667 & 0.000 & 0.000 & 0.000 \\
+MLP & 0.584 & 0.505 & 0.370 & 7.333 & 8.000 & 8.000 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}

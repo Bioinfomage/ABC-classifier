@@ -1,0 +1,1186 @@
+
+##### Overnight run started 2026-12-10 19:44 #####
+
+
+##################  START 03_stage2_GSE334868.py  (19:44)  ##################
+Adapt set (GSE334868 P2, high-confidence): 2298 cells, 59 ABC
+  P1: 2561 cells | ABC cluster 68 | ABC high-conf 26 | ambiguous 204
+  P3: 3978 cells | ABC cluster 116 | ABC high-conf 41 | ambiguous 229
+
+================ G1_Orthologue_all: 8754 genes ================
+  LogReg_L2_C0.003   P3 PR-AUC 0.632 -> 0.697 | recall 0.207 -> 0.328 (4 s)
+  LogReg_L2_C0.01    P3 PR-AUC 0.614 -> 0.692 | recall 0.207 -> 0.353 (4 s)
+  LogReg_L1          P3 PR-AUC 0.448 -> 0.583 | recall 0.181 -> 0.448 (4 s)
+  LinearSVM          P3 PR-AUC 0.588 -> 0.689 | recall 0.233 -> 0.457 (10 s)
+  RBF_SVM_PCA50      P3 PR-AUC 0.158 -> 0.758 | recall 0.009 -> 0.379 (7 s)
+  kNN_PCA50          P3 PR-AUC 0.334 -> 0.376 | recall 0.190 -> 0.026 (4 s)
+  RandomForest       P3 PR-AUC 0.551 -> 0.507 | recall 0.293 -> 0.000 (4 s)
+  GradientBoosting   P3 PR-AUC 0.488 -> 0.563 | recall 0.336 -> 0.267 (3 s)
+  MLP                P3 PR-AUC 0.402 -> 0.674 | recall 0.129 -> 0.448 (4 s)
+
+================ G2_Orthologue_HVG2000: 2000 genes ================
+  LogReg_L2_C0.003   P3 PR-AUC 0.588 -> 0.651 | recall 0.276 -> 0.345 (1 s)
+  LogReg_L2_C0.01    P3 PR-AUC 0.544 -> 0.634 | recall 0.250 -> 0.371 (1 s)
+  LogReg_L1          P3 PR-AUC 0.473 -> 0.571 | recall 0.302 -> 0.414 (1 s)
+  LinearSVM          P3 PR-AUC 0.503 -> 0.640 | recall 0.259 -> 0.457 (2 s)
+  RBF_SVM_PCA50      P3 PR-AUC 0.530 -> 0.711 | recall 0.078 -> 0.362 (5 s)
+  kNN_PCA50          P3 PR-AUC 0.444 -> 0.361 | recall 0.302 -> 0.069 (2 s)
+  RandomForest       P3 PR-AUC 0.602 -> 0.569 | recall 0.560 -> 0.000 (4 s)
+  GradientBoosting   P3 PR-AUC 0.462 -> 0.574 | recall 0.474 -> 0.302 (1 s)
+  MLP                P3 PR-AUC 0.498 -> 0.581 | recall 0.328 -> 0.207 (1 s)
+
+================ G3_Original_HVG2000: 2000 genes ================
+  LogReg_L2_C0.003   P3 PR-AUC 0.471 -> 0.700 | recall 0.293 -> 0.310 (1 s)
+  LogReg_L2_C0.01    P3 PR-AUC 0.390 -> 0.659 | recall 0.284 -> 0.353 (1 s)
+  LogReg_L1          P3 PR-AUC 0.522 -> 0.599 | recall 0.578 -> 0.474 (1 s)
+  LinearSVM          P3 PR-AUC 0.407 -> 0.621 | recall 0.319 -> 0.353 (2 s)
+  RBF_SVM_PCA50      P3 PR-AUC 0.621 -> 0.795 | recall 0.241 -> 0.431 (5 s)
+  kNN_PCA50          P3 PR-AUC 0.589 -> 0.544 | recall 0.802 -> 0.233 (2 s)
+  RandomForest       P3 PR-AUC 0.689 -> 0.575 | recall 0.681 -> 0.009 (4 s)
+  GradientBoosting   P3 PR-AUC 0.507 -> 0.555 | recall 0.586 -> 0.310 (1 s)
+  MLP                P3 PR-AUC 0.321 -> 0.643 | recall 0.293 -> 0.284 (1 s)
+
+========== PR_AUC | GSE334868 labels = cluster ==========
+test                                   GSE334868_P1        GSE334868_P3        TMS_test       
+eval                                         before  after       before  after   before  after
+gene_set              model                                                                   
+G1_Orthologue_all     GradientBoosting        0.349  0.337        0.488  0.563    0.993  0.991
+                      LinearSVM               0.465  0.518        0.588  0.689    0.994  0.993
+                      LogReg_L1               0.401  0.469        0.448  0.583    0.989  0.989
+                      LogReg_L2_C0.003        0.496  0.544        0.632  0.697    0.994  0.994
+                      LogReg_L2_C0.01         0.479  0.540        0.614  0.692    0.994  0.994
+                      MLP                     0.283  0.458        0.402  0.674    0.992  0.991
+                      RBF_SVM_PCA50           0.229  0.562        0.158  0.758    0.997  0.997
+                      RandomForest            0.279  0.366        0.551  0.507    0.991  0.991
+                      kNN_PCA50               0.292  0.151        0.334  0.376    0.995  0.996
+G2_Orthologue_HVG2000 GradientBoosting        0.329  0.345        0.462  0.574    0.991  0.990
+                      LinearSVM               0.351  0.472        0.503  0.640    0.991  0.991
+                      LogReg_L1               0.408  0.451        0.473  0.571    0.987  0.988
+                      LogReg_L2_C0.003        0.445  0.495        0.588  0.651    0.993  0.993
+                      LogReg_L2_C0.01         0.394  0.474        0.544  0.634    0.992  0.992
+                      MLP                     0.319  0.433        0.498  0.581    0.991  0.990
+                      RBF_SVM_PCA50           0.439  0.530        0.530  0.711    0.995  0.995
+                      RandomForest            0.367  0.394        0.602  0.569    0.991  0.991
+                      kNN_PCA50               0.328  0.108        0.444  0.361    0.994  0.995
+G3_Original_HVG2000   GradientBoosting        0.347  0.353        0.507  0.555    0.993  0.992
+                      LinearSVM               0.236  0.393        0.407  0.621    0.991  0.992
+                      LogReg_L1               0.428  0.443        0.522  0.599    0.987  0.988
+                      LogReg_L2_C0.003        0.313  0.486        0.471  0.700    0.992  0.992
+                      LogReg_L2_C0.01         0.248  0.444        0.390  0.659    0.992  0.992
+                      MLP                     0.178  0.374        0.321  0.643    0.989  0.991
+                      RBF_SVM_PCA50           0.408  0.573        0.621  0.795    0.994  0.994
+                      RandomForest            0.431  0.415        0.689  0.575    0.993  0.994
+                      kNN_PCA50               0.296  0.289        0.589  0.544    0.990  0.991
+
+========== ROC_AUC | GSE334868 labels = cluster ==========
+test                                   GSE334868_P1        GSE334868_P3        TMS_test       
+eval                                         before  after       before  after   before  after
+gene_set              model                                                                   
+G1_Orthologue_all     GradientBoosting        0.891  0.892        0.917  0.924    0.998  0.997
+                      LinearSVM               0.905  0.902        0.929  0.951    0.997  0.996
+                      LogReg_L1               0.918  0.917        0.933  0.945    0.996  0.996
+                      LogReg_L2_C0.003        0.911  0.932        0.946  0.965    0.997  0.997
+                      LogReg_L2_C0.01         0.907  0.929        0.940  0.963    0.997  0.997
+                      MLP                     0.838  0.908        0.855  0.955    0.997  0.996
+                      RBF_SVM_PCA50           0.909  0.950        0.847  0.976    0.999  0.999
+                      RandomForest            0.905  0.906        0.940  0.910    0.997  0.997
+                      kNN_PCA50               0.844  0.632        0.855  0.726    0.999  0.999
+G2_Orthologue_HVG2000 GradientBoosting        0.880  0.887        0.909  0.928    0.997  0.997
+                      LinearSVM               0.879  0.900        0.905  0.932    0.997  0.997
+                      LogReg_L1               0.918  0.914        0.938  0.943    0.995  0.996
+                      LogReg_L2_C0.003        0.893  0.921        0.931  0.948    0.998  0.998
+                      LogReg_L2_C0.01         0.884  0.913        0.918  0.941    0.998  0.997
+                      MLP                     0.827  0.895        0.893  0.925    0.997  0.997
+                      RBF_SVM_PCA50           0.810  0.912        0.873  0.956    0.999  0.999
+                      RandomForest            0.904  0.916        0.934  0.948    0.997  0.997
+                      kNN_PCA50               0.827  0.621        0.882  0.751    0.999  0.999
+G3_Original_HVG2000   GradientBoosting        0.902  0.903        0.929  0.934    0.998  0.997
+                      LinearSVM               0.825  0.875        0.889  0.944    0.997  0.997
+                      LogReg_L1               0.914  0.910        0.940  0.946    0.995  0.995
+                      LogReg_L2_C0.003        0.842  0.909        0.923  0.959    0.997  0.997
+                      LogReg_L2_C0.01         0.822  0.894        0.906  0.951    0.997  0.997
+                      MLP                     0.786  0.872        0.880  0.933    0.996  0.997
+                      RBF_SVM_PCA50           0.824  0.910        0.919  0.954    0.998  0.998
+                      RandomForest            0.925  0.914        0.959  0.924    0.998  0.998
+                      kNN_PCA50               0.840  0.774        0.921  0.853    0.998  0.998
+
+========== recall | GSE334868 labels = cluster ==========
+test                                   GSE334868_P1        GSE334868_P3        TMS_test       
+eval                                         before  after       before  after   before  after
+gene_set              model                                                                   
+G1_Orthologue_all     GradientBoosting        0.206  0.162        0.336  0.267    0.980  0.979
+                      LinearSVM               0.221  0.324        0.233  0.457    0.979  0.963
+                      LogReg_L1               0.015  0.250        0.181  0.448    0.971  0.979
+                      LogReg_L2_C0.003        0.118  0.221        0.207  0.328    0.978  0.979
+                      LogReg_L2_C0.01         0.132  0.250        0.207  0.353    0.979  0.979
+                      MLP                     0.132  0.309        0.129  0.448    0.974  0.980
+                      RBF_SVM_PCA50           0.015  0.235        0.009  0.379    0.988  0.986
+                      RandomForest            0.176  0.000        0.293  0.000    0.975  0.961
+                      kNN_PCA50               0.309  0.000        0.190  0.026    0.989  0.986
+G2_Orthologue_HVG2000 GradientBoosting        0.338  0.221        0.474  0.302    0.973  0.979
+                      LinearSVM               0.176  0.235        0.259  0.457    0.970  0.969
+                      LogReg_L1               0.176  0.250        0.302  0.414    0.971  0.978
+                      LogReg_L2_C0.003        0.147  0.191        0.276  0.345    0.970  0.981
+                      LogReg_L2_C0.01         0.147  0.250        0.250  0.371    0.970  0.978
+                      MLP                     0.206  0.088        0.328  0.207    0.973  0.975
+                      RBF_SVM_PCA50           0.147  0.162        0.078  0.362    0.984  0.981
+                      RandomForest            0.368  0.000        0.560  0.000    0.976  0.974
+                      kNN_PCA50               0.309  0.015        0.302  0.069    0.980  0.985
+G3_Original_HVG2000   GradientBoosting        0.485  0.162        0.586  0.310    0.978  0.976
+                      LinearSVM               0.265  0.132        0.319  0.353    0.978  0.974
+                      LogReg_L1               0.529  0.353        0.578  0.474    0.970  0.976
+                      LogReg_L2_C0.003        0.221  0.147        0.293  0.310    0.974  0.979
+                      LogReg_L2_C0.01         0.250  0.176        0.284  0.353    0.971  0.979
+                      MLP                     0.279  0.162        0.293  0.284    0.969  0.979
+                      RBF_SVM_PCA50           0.059  0.250        0.241  0.431    0.975  0.980
+                      RandomForest            0.559  0.000        0.681  0.009    0.980  0.969
+                      kNN_PCA50               0.809  0.074        0.802  0.233    0.985  0.980
+
+========== precision | GSE334868 labels = cluster ==========
+test                                   GSE334868_P1        GSE334868_P3        TMS_test       
+eval                                         before  after       before  after   before  after
+gene_set              model                                                                   
+G1_Orthologue_all     GradientBoosting        0.609  0.733        0.629  0.886    0.933  0.922
+                      LinearSVM               0.750  0.786        0.931  0.914    0.964  0.981
+                      LogReg_L1               1.000  0.739        0.700  0.703    0.949  0.897
+                      LogReg_L2_C0.003        0.889  0.882        0.960  0.974    0.974  0.967
+                      LogReg_L2_C0.01         0.900  0.850        0.960  0.953    0.973  0.967
+                      MLP                     0.600  0.677        1.000  0.912    0.946  0.895
+                      RBF_SVM_PCA50           1.000  0.889        1.000  1.000    0.954  0.958
+                      RandomForest            0.429  0.000        0.773  0.000    0.942  0.958
+                      kNN_PCA50               0.382  0.000        0.710  1.000    0.942  0.949
+G2_Orthologue_HVG2000 GradientBoosting        0.397  0.714        0.534  0.875    0.934  0.926
+                      LinearSVM               0.750  0.889        0.811  0.855    0.940  0.961
+                      LogReg_L1               0.667  0.680        0.761  0.667    0.940  0.888
+                      LogReg_L2_C0.003        0.909  0.929        0.914  0.909    0.955  0.951
+                      LogReg_L2_C0.01         0.833  0.850        0.806  0.860    0.945  0.950
+                      MLP                     0.778  0.857        0.776  0.960    0.942  0.941
+                      RBF_SVM_PCA50           1.000  0.917        1.000  1.000    0.954  0.944
+                      RandomForest            0.362  0.000        0.619  0.000    0.939  0.954
+                      kNN_PCA50               0.389  0.500        0.778  0.889    0.948  0.957
+G3_Original_HVG2000   GradientBoosting        0.300  0.524        0.395  0.800    0.942  0.930
+                      LinearSVM               0.305  0.600        0.561  0.891    0.942  0.956
+                      LogReg_L1               0.333  0.600        0.421  0.733    0.956  0.902
+                      LogReg_L2_C0.003        0.469  0.833        0.756  0.973    0.956  0.943
+                      LogReg_L2_C0.01         0.386  0.800        0.623  0.932    0.949  0.936
+                      MLP                     0.275  0.733        0.515  0.917    0.930  0.932
+                      RBF_SVM_PCA50           1.000  0.895        0.966  1.000    0.953  0.955
+                      RandomForest            0.365  0.000        0.556  1.000    0.947  0.970
+                      kNN_PCA50               0.069  0.714        0.168  1.000    0.931  0.939
+
+========== PR_AUC | GSE334868 labels = highconf ==========
+test                                   GSE334868_P1        GSE334868_P3       
+eval                                         before  after       before  after
+gene_set              model                                                   
+G1_Orthologue_all     GradientBoosting        0.664  0.794        0.723  0.932
+                      LinearSVM               0.583  0.791        0.743  0.814
+                      LogReg_L1               0.642  0.725        0.660  0.807
+                      LogReg_L2_C0.003        0.696  0.803        0.777  0.818
+                      LogReg_L2_C0.01         0.653  0.800        0.765  0.815
+                      MLP                     0.405  0.731        0.556  0.789
+                      RBF_SVM_PCA50           0.174  0.864        0.113  0.877
+                      RandomForest            0.420  0.632        0.727  0.788
+                      kNN_PCA50               0.423  0.221        0.493  0.616
+G2_Orthologue_HVG2000 GradientBoosting        0.669  0.831        0.682  0.946
+                      LinearSVM               0.473  0.746        0.687  0.823
+                      LogReg_L1               0.708  0.712        0.711  0.797
+                      LogReg_L2_C0.003        0.714  0.766        0.763  0.823
+                      LogReg_L2_C0.01         0.582  0.720        0.728  0.805
+                      MLP                     0.504  0.673        0.711  0.761
+                      RBF_SVM_PCA50           0.810  0.844        0.670  0.828
+                      RandomForest            0.682  0.736        0.860  0.830
+                      kNN_PCA50               0.594  0.108        0.657  0.469
+G3_Original_HVG2000   GradientBoosting        0.607  0.800        0.734  0.895
+                      LinearSVM               0.271  0.558        0.533  0.790
+                      LogReg_L1               0.693  0.730        0.740  0.812
+                      LogReg_L2_C0.003        0.371  0.713        0.555  0.852
+                      LogReg_L2_C0.01         0.284  0.657        0.440  0.814
+                      MLP                     0.175  0.602        0.360  0.809
+                      RBF_SVM_PCA50           0.540  0.807        0.794  0.894
+                      RandomForest            0.680  0.740        0.905  0.851
+                      kNN_PCA50               0.452  0.448        0.730  0.703
+
+========== ROC_AUC | GSE334868 labels = highconf ==========
+test                                   GSE334868_P1        GSE334868_P3       
+eval                                         before  after       before  after
+gene_set              model                                                   
+G1_Orthologue_all     GradientBoosting        0.989  0.991        0.970  0.995
+                      LinearSVM               0.975  0.973        0.969  0.986
+                      LogReg_L1               0.979  0.986        0.977  0.985
+                      LogReg_L2_C0.003        0.977  0.988        0.976  0.980
+                      LogReg_L2_C0.01         0.974  0.985        0.974  0.980
+                      MLP                     0.933  0.985        0.935  0.976
+                      RBF_SVM_PCA50           0.938  0.997        0.888  0.996
+                      RandomForest            0.971  0.978        0.978  0.966
+                      kNN_PCA50               0.918  0.669        0.957  0.887
+G2_Orthologue_HVG2000 GradientBoosting        0.986  0.995        0.977  0.983
+                      LinearSVM               0.966  0.980        0.969  0.976
+                      LogReg_L1               0.988  0.987        0.987  0.988
+                      LogReg_L2_C0.003        0.978  0.991        0.980  0.977
+                      LogReg_L2_C0.01         0.971  0.987        0.976  0.975
+                      MLP                     0.956  0.985        0.971  0.968
+                      RBF_SVM_PCA50           0.945  0.995        0.934  0.991
+                      RandomForest            0.991  0.989        0.982  0.987
+                      kNN_PCA50               0.962  0.684        0.961  0.825
+G3_Original_HVG2000   GradientBoosting        0.991  0.995        0.992  0.997
+                      LinearSVM               0.936  0.975        0.948  0.986
+                      LogReg_L1               0.987  0.988        0.992  0.995
+                      LogReg_L2_C0.003        0.951  0.989        0.972  0.990
+                      LogReg_L2_C0.01         0.934  0.984        0.962  0.988
+                      MLP                     0.928  0.976        0.952  0.977
+                      RBF_SVM_PCA50           0.971  0.995        0.971  0.986
+                      RandomForest            0.993  0.992        0.998  0.986
+                      kNN_PCA50               0.953  0.942        0.975  0.944
+
+========== recall | GSE334868 labels = highconf ==========
+test                                   GSE334868_P1        GSE334868_P3       
+eval                                         before  after       before  after
+gene_set              model                                                   
+G1_Orthologue_all     GradientBoosting        0.423  0.423        0.634  0.659
+                      LinearSVM               0.385  0.577        0.488  0.683
+                      LogReg_L1               0.038  0.423        0.366  0.756
+                      LogReg_L2_C0.003        0.231  0.385        0.439  0.610
+                      LogReg_L2_C0.01         0.269  0.423        0.439  0.634
+                      MLP                     0.269  0.462        0.293  0.707
+                      RBF_SVM_PCA50           0.000  0.423        0.000  0.659
+                      RandomForest            0.308  0.000        0.537  0.000
+                      kNN_PCA50               0.577  0.000        0.366  0.073
+G2_Orthologue_HVG2000 GradientBoosting        0.692  0.577        0.756  0.683
+                      LinearSVM               0.269  0.423        0.512  0.683
+                      LogReg_L1               0.346  0.423        0.610  0.707
+                      LogReg_L2_C0.003        0.269  0.346        0.512  0.585
+                      LogReg_L2_C0.01         0.231  0.462        0.488  0.585
+                      MLP                     0.385  0.192        0.561  0.415
+                      RBF_SVM_PCA50           0.308  0.308        0.171  0.585
+                      RandomForest            0.654  0.000        0.805  0.000
+                      kNN_PCA50               0.615  0.000        0.561  0.146
+G3_Original_HVG2000   GradientBoosting        0.808  0.423        0.878  0.707
+                      LinearSVM               0.462  0.308        0.561  0.610
+                      LogReg_L1               0.846  0.654        0.854  0.829
+                      LogReg_L2_C0.003        0.385  0.308        0.512  0.585
+                      LogReg_L2_C0.01         0.462  0.346        0.488  0.610
+                      MLP                     0.462  0.308        0.512  0.537
+                      RBF_SVM_PCA50           0.115  0.385        0.512  0.683
+                      RandomForest            0.808  0.000        0.902  0.000
+                      kNN_PCA50               0.962  0.154        0.927  0.439
+
+========== precision | GSE334868 labels = highconf ==========
+test                                   GSE334868_P1        GSE334868_P3       
+eval                                         before  after       before  after
+gene_set              model                                                   
+G1_Orthologue_all     GradientBoosting        0.846  1.000        0.667  1.000
+                      LinearSVM               0.769  0.882        1.000  0.903
+                      LogReg_L1               1.000  0.846        0.789  0.738
+                      LogReg_L2_C0.003        1.000  1.000        1.000  1.000
+                      LogReg_L2_C0.01         1.000  1.000        1.000  1.000
+                      MLP                     0.636  0.857        1.000  1.000
+                      RBF_SVM_PCA50           0.000  1.000        0.000  1.000
+                      RandomForest            0.533  0.000        0.815  0.000
+                      kNN_PCA50               0.455  0.000        0.750  1.000
+G2_Orthologue_HVG2000 GradientBoosting        0.621  1.000        0.500  1.000
+                      LinearSVM               0.700  1.000        0.875  0.875
+                      LogReg_L1               1.000  0.846        0.893  0.690
+                      LogReg_L2_C0.003        1.000  1.000        1.000  0.960
+                      LogReg_L2_C0.01         0.857  0.923        0.870  0.923
+                      MLP                     0.769  1.000        0.852  1.000
+                      RBF_SVM_PCA50           1.000  1.000        1.000  1.000
+                      RandomForest            0.548  0.000        0.688  0.000
+                      kNN_PCA50               0.485  0.000        0.885  0.857
+G3_Original_HVG2000   GradientBoosting        0.333  1.000        0.350  0.935
+                      LinearSVM               0.267  0.727        0.479  0.893
+                      LogReg_L1               0.373  0.708        0.389  0.756
+                      LogReg_L2_C0.003        0.400  0.889        0.677  1.000
+                      LogReg_L2_C0.01         0.343  0.818        0.556  0.926
+                      MLP                     0.218  0.889        0.412  0.880
+                      RBF_SVM_PCA50           1.000  0.909        1.000  1.000
+                      RandomForest            0.438  0.000        0.552  0.000
+                      kNN_PCA50               0.036  0.800        0.084  1.000
+##################  DONE  03_stage2_GSE334868.py  in 1.5 min  ##################
+
+
+##################  START 03b_stage2_domain_balanced.py  (19:46)  ##################
+
+================ G1_Orthologue_all: 8754 genes ================
+    source: 6434 cells (3217 ABC) -> 6434 balanced (3217 ABC / 3217 non-ABC)
+    source: 2298 cells (59 ABC) -> 4478 balanced (2239 ABC / 2239 non-ABC)
+  LogReg_L2_C0.003   P3 PR-AUC  before 0.632 | after 0.697 | domain-bal 0.716   recall 0.21 / 0.33 / 0.42 (38 s)
+  LogReg_L2_C0.01    P3 PR-AUC  before 0.614 | after 0.692 | domain-bal 0.705   recall 0.21 / 0.35 / 0.44 (38 s)
+  LogReg_L1          P3 PR-AUC  before 0.448 | after 0.583 | domain-bal 0.625   recall 0.18 / 0.45 / 0.63 (49 s)
+  LinearSVM          P3 PR-AUC  before 0.588 | after 0.689 | domain-bal 0.682   recall 0.23 / 0.46 / 0.40 (145 s)
+  RBF_SVM_PCA50      P3 PR-AUC  before 0.158 | after 0.758 | domain-bal 0.658   recall 0.01 / 0.38 / 0.09 (51 s)
+  kNN_PCA50          P3 PR-AUC  before 0.334 | after 0.376 | domain-bal 0.029   recall 0.19 / 0.03 / 0.00 (31 s)
+  RandomForest       P3 PR-AUC  before 0.551 | after 0.507 | domain-bal 0.611   recall 0.29 / 0.00 / 0.00 (61 s)
+  GradientBoosting   P3 PR-AUC  before 0.488 | after 0.563 | domain-bal 0.574   recall 0.34 / 0.27 / 0.38 (155 s)
+  MLP                P3 PR-AUC  before 0.402 | after 0.674 | domain-bal 0.567   recall 0.13 / 0.45 / 0.13 (79 s)
+
+================ G2_Orthologue_HVG2000: 2000 genes ================
+    source: 6434 cells (3217 ABC) -> 6434 balanced (3217 ABC / 3217 non-ABC)
+    source: 2298 cells (59 ABC) -> 4478 balanced (2239 ABC / 2239 non-ABC)
+  LogReg_L2_C0.003   P3 PR-AUC  before 0.588 | after 0.651 | domain-bal 0.673   recall 0.28 / 0.34 / 0.47 (32 s)
+  LogReg_L2_C0.01    P3 PR-AUC  before 0.544 | after 0.634 | domain-bal 0.653   recall 0.25 / 0.37 / 0.47 (32 s)
+  LogReg_L1          P3 PR-AUC  before 0.473 | after 0.571 | domain-bal 0.599   recall 0.30 / 0.41 / 0.61 (34 s)
+  LinearSVM          P3 PR-AUC  before 0.503 | after 0.640 | domain-bal 0.633   recall 0.26 / 0.46 / 0.45 (94 s)
+  RBF_SVM_PCA50      P3 PR-AUC  before 0.530 | after 0.711 | domain-bal 0.581   recall 0.08 / 0.36 / 0.09 (41 s)
+  kNN_PCA50          P3 PR-AUC  before 0.444 | after 0.361 | domain-bal 0.033   recall 0.30 / 0.07 / 0.00 (26 s)
+  RandomForest       P3 PR-AUC  before 0.602 | after 0.569 | domain-bal 0.583   recall 0.56 / 0.00 / 0.08 (42 s)
+  GradientBoosting   P3 PR-AUC  before 0.462 | after 0.574 | domain-bal 0.563   recall 0.47 / 0.30 / 0.41 (58 s)
+  MLP                P3 PR-AUC  before 0.498 | after 0.581 | domain-bal 0.501   recall 0.33 / 0.21 / 0.22 (40 s)
+
+================ G3_Original_HVG2000: 2000 genes ================
+    source: 6434 cells (3217 ABC) -> 6434 balanced (3217 ABC / 3217 non-ABC)
+    source: 2298 cells (59 ABC) -> 4478 balanced (2239 ABC / 2239 non-ABC)
+  LogReg_L2_C0.003   P3 PR-AUC  before 0.471 | after 0.700 | domain-bal 0.725   recall 0.29 / 0.31 / 0.48 (32 s)
+  LogReg_L2_C0.01    P3 PR-AUC  before 0.390 | after 0.659 | domain-bal 0.687   recall 0.28 / 0.35 / 0.48 (32 s)
+  LogReg_L1          P3 PR-AUC  before 0.522 | after 0.599 | domain-bal 0.646   recall 0.58 / 0.47 / 0.60 (34 s)
+  LinearSVM          P3 PR-AUC  before 0.407 | after 0.621 | domain-bal 0.659   recall 0.32 / 0.35 / 0.39 (70 s)
+  RBF_SVM_PCA50      P3 PR-AUC  before 0.621 | after 0.795 | domain-bal 0.603   recall 0.24 / 0.43 / 0.22 (40 s)
+  kNN_PCA50          P3 PR-AUC  before 0.589 | after 0.544 | domain-bal 0.037   recall 0.80 / 0.23 / 0.00 (26 s)
+  RandomForest       P3 PR-AUC  before 0.689 | after 0.575 | domain-bal 0.686   recall 0.68 / 0.01 / 0.12 (43 s)
+  GradientBoosting   P3 PR-AUC  before 0.507 | after 0.555 | domain-bal 0.593   recall 0.59 / 0.31 / 0.39 (60 s)
+  MLP                P3 PR-AUC  before 0.321 | after 0.643 | domain-bal 0.626   recall 0.29 / 0.28 / 0.31 (49 s)
+
+========== PR_AUC | GSE334868 labels = cluster ==========
+test                                   GSE334868_P1                              GSE334868_P3                              TMS_test                             
+eval                                         before  after after_domain_balanced       before  after after_domain_balanced   before  after after_domain_balanced
+gene_set              model                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.349  0.337                 0.354        0.488  0.563                 0.574    0.993  0.991                 0.992
+                      LinearSVM               0.465  0.518                 0.509        0.588  0.689                 0.682    0.994  0.993                 0.993
+                      LogReg_L1               0.401  0.469                 0.462        0.448  0.583                 0.625    0.989  0.989                 0.988
+                      LogReg_L2_C0.003        0.496  0.544                 0.552        0.632  0.697                 0.716    0.994  0.994                 0.994
+                      LogReg_L2_C0.01         0.479  0.540                 0.542        0.614  0.692                 0.705    0.994  0.994                 0.993
+                      MLP                     0.283  0.458                 0.446        0.402  0.674                 0.567    0.992  0.991                 0.990
+                      RBF_SVM_PCA50           0.229  0.562                 0.448        0.158  0.758                 0.658    0.997  0.997                 0.986
+                      RandomForest            0.279  0.366                 0.409        0.551  0.507                 0.611    0.991  0.991                 0.990
+                      kNN_PCA50               0.292  0.151                 0.027        0.334  0.376                 0.029    0.995  0.996                 0.976
+G2_Orthologue_HVG2000 GradientBoosting        0.329  0.345                 0.359        0.462  0.574                 0.563    0.991  0.990                 0.991
+                      LinearSVM               0.351  0.472                 0.440        0.503  0.640                 0.633    0.991  0.991                 0.991
+                      LogReg_L1               0.408  0.451                 0.431        0.473  0.571                 0.599    0.987  0.988                 0.987
+                      LogReg_L2_C0.003        0.445  0.495                 0.484        0.588  0.651                 0.673    0.993  0.993                 0.992
+                      LogReg_L2_C0.01         0.394  0.474                 0.469        0.544  0.634                 0.653    0.992  0.992                 0.992
+                      MLP                     0.319  0.433                 0.349        0.498  0.581                 0.501    0.991  0.990                 0.991
+                      RBF_SVM_PCA50           0.439  0.530                 0.383        0.530  0.711                 0.581    0.995  0.995                 0.989
+                      RandomForest            0.367  0.394                 0.369        0.602  0.569                 0.583    0.991  0.991                 0.990
+                      kNN_PCA50               0.328  0.108                 0.027        0.444  0.361                 0.033    0.994  0.995                 0.983
+G3_Original_HVG2000   GradientBoosting        0.347  0.353                 0.394        0.507  0.555                 0.593    0.993  0.992                 0.992
+                      LinearSVM               0.236  0.393                 0.421        0.407  0.621                 0.659    0.991  0.992                 0.992
+                      LogReg_L1               0.428  0.443                 0.473        0.522  0.599                 0.646    0.987  0.988                 0.987
+                      LogReg_L2_C0.003        0.313  0.486                 0.527        0.471  0.700                 0.725    0.992  0.992                 0.992
+                      LogReg_L2_C0.01         0.248  0.444                 0.481        0.390  0.659                 0.687    0.992  0.992                 0.992
+                      MLP                     0.178  0.374                 0.388        0.321  0.643                 0.626    0.989  0.991                 0.989
+                      RBF_SVM_PCA50           0.408  0.573                 0.357        0.621  0.795                 0.603    0.994  0.994                 0.991
+                      RandomForest            0.431  0.415                 0.476        0.689  0.575                 0.686    0.993  0.994                 0.993
+                      kNN_PCA50               0.296  0.289                 0.041        0.589  0.544                 0.037    0.990  0.991                 0.987
+
+========== recall | GSE334868 labels = cluster ==========
+test                                   GSE334868_P1                              GSE334868_P3                              TMS_test                             
+eval                                         before  after after_domain_balanced       before  after after_domain_balanced   before  after after_domain_balanced
+gene_set              model                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.206  0.162                 0.279        0.336  0.267                 0.379    0.980  0.979                 0.975
+                      LinearSVM               0.221  0.324                 0.250        0.233  0.457                 0.397    0.979  0.963                 0.969
+                      LogReg_L1               0.015  0.250                 0.529        0.181  0.448                 0.629    0.971  0.979                 0.966
+                      LogReg_L2_C0.003        0.118  0.221                 0.309        0.207  0.328                 0.422    0.978  0.979                 0.975
+                      LogReg_L2_C0.01         0.132  0.250                 0.368        0.207  0.353                 0.440    0.979  0.979                 0.975
+                      MLP                     0.132  0.309                 0.044        0.129  0.448                 0.129    0.974  0.980                 0.979
+                      RBF_SVM_PCA50           0.015  0.235                 0.059        0.009  0.379                 0.095    0.988  0.986                 0.963
+                      RandomForest            0.176  0.000                 0.000        0.293  0.000                 0.000    0.975  0.961                 0.973
+                      kNN_PCA50               0.309  0.000                 0.000        0.190  0.026                 0.000    0.989  0.986                 0.949
+G2_Orthologue_HVG2000 GradientBoosting        0.338  0.221                 0.279        0.474  0.302                 0.405    0.973  0.979                 0.976
+                      LinearSVM               0.176  0.235                 0.309        0.259  0.457                 0.448    0.970  0.969                 0.966
+                      LogReg_L1               0.176  0.250                 0.500        0.302  0.414                 0.612    0.971  0.978                 0.968
+                      LogReg_L2_C0.003        0.147  0.191                 0.353        0.276  0.345                 0.466    0.970  0.981                 0.971
+                      LogReg_L2_C0.01         0.147  0.250                 0.338        0.250  0.371                 0.474    0.970  0.978                 0.974
+                      MLP                     0.206  0.088                 0.103        0.328  0.207                 0.216    0.973  0.975                 0.973
+                      RBF_SVM_PCA50           0.147  0.162                 0.029        0.078  0.362                 0.086    0.984  0.981                 0.970
+                      RandomForest            0.368  0.000                 0.000        0.560  0.000                 0.078    0.976  0.974                 0.970
+                      kNN_PCA50               0.309  0.015                 0.000        0.302  0.069                 0.000    0.980  0.985                 0.942
+G3_Original_HVG2000   GradientBoosting        0.485  0.162                 0.279        0.586  0.310                 0.388    0.978  0.976                 0.975
+                      LinearSVM               0.265  0.132                 0.191        0.319  0.353                 0.388    0.978  0.974                 0.969
+                      LogReg_L1               0.529  0.353                 0.529        0.578  0.474                 0.603    0.970  0.976                 0.970
+                      LogReg_L2_C0.003        0.221  0.147                 0.294        0.293  0.310                 0.483    0.974  0.979                 0.975
+                      LogReg_L2_C0.01         0.250  0.176                 0.309        0.284  0.353                 0.483    0.971  0.979                 0.976
+                      MLP                     0.279  0.162                 0.206        0.293  0.284                 0.310    0.969  0.979                 0.976
+                      RBF_SVM_PCA50           0.059  0.250                 0.088        0.241  0.431                 0.224    0.975  0.980                 0.979
+                      RandomForest            0.559  0.000                 0.029        0.681  0.009                 0.121    0.980  0.969                 0.974
+                      kNN_PCA50               0.809  0.074                 0.000        0.802  0.233                 0.000    0.985  0.980                 0.979
+
+========== precision | GSE334868 labels = cluster ==========
+test                                   GSE334868_P1                              GSE334868_P3                              TMS_test                             
+eval                                         before  after after_domain_balanced       before  after after_domain_balanced   before  after after_domain_balanced
+gene_set              model                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.609  0.733                 0.442        0.629  0.886                 0.800    0.933  0.922                 0.933
+                      LinearSVM               0.750  0.786                 0.773        0.931  0.914                 0.920    0.964  0.981                 0.974
+                      LogReg_L1               1.000  0.739                 0.400        0.700  0.703                 0.549    0.949  0.897                 0.932
+                      LogReg_L2_C0.003        0.889  0.882                 0.875        0.960  0.974                 0.925    0.974  0.967                 0.971
+                      LogReg_L2_C0.01         0.900  0.850                 0.806        0.960  0.953                 0.911    0.973  0.967                 0.971
+                      MLP                     0.600  0.677                 0.750        1.000  0.912                 1.000    0.946  0.895                 0.934
+                      RBF_SVM_PCA50           1.000  0.889                 1.000        1.000  1.000                 1.000    0.954  0.958                 0.917
+                      RandomForest            0.429  0.000                 0.000        0.773  0.000                 0.000    0.942  0.958                 0.947
+                      kNN_PCA50               0.382  0.000                 0.000        0.710  1.000                 0.000    0.942  0.949                 0.917
+G2_Orthologue_HVG2000 GradientBoosting        0.397  0.714                 0.380        0.534  0.875                 0.770    0.934  0.926                 0.940
+                      LinearSVM               0.750  0.889                 0.700        0.811  0.855                 0.867    0.940  0.961                 0.962
+                      LogReg_L1               0.667  0.680                 0.366        0.761  0.667                 0.542    0.940  0.888                 0.927
+                      LogReg_L2_C0.003        0.909  0.929                 0.774        0.914  0.909                 0.794    0.955  0.951                 0.962
+                      LogReg_L2_C0.01         0.833  0.850                 0.742        0.806  0.860                 0.821    0.945  0.950                 0.956
+                      MLP                     0.778  0.857                 0.778        0.776  0.960                 0.862    0.942  0.941                 0.931
+                      RBF_SVM_PCA50           1.000  0.917                 0.667        1.000  1.000                 0.909    0.954  0.944                 0.922
+                      RandomForest            0.362  0.000                 0.000        0.619  0.000                 0.900    0.939  0.954                 0.939
+                      kNN_PCA50               0.389  0.500                 0.000        0.778  0.889                 0.000    0.948  0.957                 0.957
+G3_Original_HVG2000   GradientBoosting        0.300  0.524                 0.559        0.395  0.800                 0.804    0.942  0.930                 0.943
+                      LinearSVM               0.305  0.600                 0.619        0.561  0.891                 0.900    0.942  0.956                 0.962
+                      LogReg_L1               0.333  0.600                 0.379        0.421  0.733                 0.530    0.956  0.902                 0.932
+                      LogReg_L2_C0.003        0.469  0.833                 0.769        0.756  0.973                 0.933    0.956  0.943                 0.958
+                      LogReg_L2_C0.01         0.386  0.800                 0.656        0.623  0.932                 0.903    0.949  0.936                 0.946
+                      MLP                     0.275  0.733                 0.737        0.515  0.917                 0.923    0.930  0.932                 0.930
+                      RBF_SVM_PCA50           1.000  0.895                 0.857        0.966  1.000                 1.000    0.953  0.955                 0.937
+                      RandomForest            0.365  0.000                 1.000        0.556  1.000                 1.000    0.947  0.970                 0.954
+                      kNN_PCA50               0.069  0.714                 0.000        0.168  1.000                 0.000    0.931  0.939                 0.934
+
+========== PR_AUC | GSE334868 labels = highconf ==========
+test                                   GSE334868_P1                              GSE334868_P3                             
+eval                                         before  after after_domain_balanced       before  after after_domain_balanced
+gene_set              model                                                                                               
+G1_Orthologue_all     GradientBoosting        0.664  0.794                 0.879        0.723  0.932                 0.935
+                      LinearSVM               0.583  0.791                 0.795        0.743  0.814                 0.811
+                      LogReg_L1               0.642  0.725                 0.890        0.660  0.807                 0.922
+                      LogReg_L2_C0.003        0.696  0.803                 0.838        0.777  0.818                 0.831
+                      LogReg_L2_C0.01         0.653  0.800                 0.836        0.765  0.815                 0.823
+                      MLP                     0.405  0.731                 0.615        0.556  0.789                 0.718
+                      RBF_SVM_PCA50           0.174  0.864                 0.658        0.113  0.877                 0.785
+                      RandomForest            0.420  0.632                 0.712        0.727  0.788                 0.816
+                      kNN_PCA50               0.423  0.221                 0.011        0.493  0.616                 0.011
+G2_Orthologue_HVG2000 GradientBoosting        0.669  0.831                 0.903        0.682  0.946                 0.942
+                      LinearSVM               0.473  0.746                 0.667        0.687  0.823                 0.804
+                      LogReg_L1               0.708  0.712                 0.853        0.711  0.797                 0.914
+                      LogReg_L2_C0.003        0.714  0.766                 0.805        0.763  0.823                 0.833
+                      LogReg_L2_C0.01         0.582  0.720                 0.763        0.728  0.805                 0.818
+                      MLP                     0.504  0.673                 0.538        0.711  0.761                 0.644
+                      RBF_SVM_PCA50           0.810  0.844                 0.590        0.670  0.828                 0.750
+                      RandomForest            0.682  0.736                 0.787        0.860  0.830                 0.860
+                      kNN_PCA50               0.594  0.108                 0.011        0.657  0.469                 0.011
+G3_Original_HVG2000   GradientBoosting        0.607  0.800                 0.904        0.734  0.895                 0.940
+                      LinearSVM               0.271  0.558                 0.666        0.533  0.790                 0.813
+                      LogReg_L1               0.693  0.730                 0.902        0.740  0.812                 0.934
+                      LogReg_L2_C0.003        0.371  0.713                 0.874        0.555  0.852                 0.887
+                      LogReg_L2_C0.01         0.284  0.657                 0.798        0.440  0.814                 0.851
+                      MLP                     0.175  0.602                 0.589        0.360  0.809                 0.771
+                      RBF_SVM_PCA50           0.540  0.807                 0.616        0.794  0.894                 0.797
+                      RandomForest            0.680  0.740                 0.852        0.905  0.851                 0.940
+                      kNN_PCA50               0.452  0.448                 0.049        0.730  0.703                 0.011
+
+========== recall | GSE334868 labels = highconf ==========
+test                                   GSE334868_P1                              GSE334868_P3                             
+eval                                         before  after after_domain_balanced       before  after after_domain_balanced
+gene_set              model                                                                                               
+G1_Orthologue_all     GradientBoosting        0.423  0.423                 0.654        0.634  0.659                 0.805
+                      LinearSVM               0.385  0.577                 0.462        0.488  0.683                 0.707
+                      LogReg_L1               0.038  0.423                 0.923        0.366  0.756                 0.927
+                      LogReg_L2_C0.003        0.231  0.385                 0.538        0.439  0.610                 0.707
+                      LogReg_L2_C0.01         0.269  0.423                 0.615        0.439  0.634                 0.707
+                      MLP                     0.269  0.462                 0.077        0.293  0.707                 0.317
+                      RBF_SVM_PCA50           0.000  0.423                 0.115        0.000  0.659                 0.244
+                      RandomForest            0.308  0.000                 0.000        0.537  0.000                 0.000
+                      kNN_PCA50               0.577  0.000                 0.000        0.366  0.073                 0.000
+G2_Orthologue_HVG2000 GradientBoosting        0.692  0.577                 0.654        0.756  0.683                 0.829
+                      LinearSVM               0.269  0.423                 0.538        0.512  0.683                 0.732
+                      LogReg_L1               0.346  0.423                 0.885        0.610  0.707                 0.951
+                      LogReg_L2_C0.003        0.269  0.346                 0.654        0.512  0.585                 0.707
+                      LogReg_L2_C0.01         0.231  0.462                 0.615        0.488  0.585                 0.707
+                      MLP                     0.385  0.192                 0.192        0.561  0.415                 0.366
+                      RBF_SVM_PCA50           0.308  0.308                 0.077        0.171  0.585                 0.220
+                      RandomForest            0.654  0.000                 0.000        0.805  0.000                 0.220
+                      kNN_PCA50               0.615  0.000                 0.000        0.561  0.146                 0.000
+G3_Original_HVG2000   GradientBoosting        0.808  0.423                 0.615        0.878  0.707                 0.780
+                      LinearSVM               0.462  0.308                 0.423        0.561  0.610                 0.683
+                      LogReg_L1               0.846  0.654                 0.846        0.854  0.829                 0.902
+                      LogReg_L2_C0.003        0.385  0.308                 0.538        0.512  0.585                 0.707
+                      LogReg_L2_C0.01         0.462  0.346                 0.615        0.488  0.610                 0.732
+                      MLP                     0.462  0.308                 0.385        0.512  0.537                 0.561
+                      RBF_SVM_PCA50           0.115  0.385                 0.192        0.512  0.683                 0.463
+                      RandomForest            0.808  0.000                 0.077        0.902  0.000                 0.293
+                      kNN_PCA50               0.962  0.154                 0.000        0.927  0.439                 0.000
+
+========== precision | GSE334868 labels = highconf ==========
+test                                   GSE334868_P1                              GSE334868_P3                             
+eval                                         before  after after_domain_balanced       before  after after_domain_balanced
+gene_set              model                                                                                               
+G1_Orthologue_all     GradientBoosting        0.846  1.000                 0.850        0.667  1.000                 1.000
+                      LinearSVM               0.769  0.882                 0.923        1.000  0.903                 0.935
+                      LogReg_L1               1.000  0.846                 0.649        0.789  0.738                 0.655
+                      LogReg_L2_C0.003        1.000  1.000                 1.000        1.000  1.000                 1.000
+                      LogReg_L2_C0.01         1.000  1.000                 0.889        1.000  1.000                 0.967
+                      MLP                     0.636  0.857                 1.000        1.000  1.000                 1.000
+                      RBF_SVM_PCA50           0.000  1.000                 1.000        0.000  1.000                 1.000
+                      RandomForest            0.533  0.000                 0.000        0.815  0.000                 0.000
+                      kNN_PCA50               0.455  0.000                 0.000        0.750  1.000                 0.000
+G2_Orthologue_HVG2000 GradientBoosting        0.621  1.000                 0.850        0.500  1.000                 0.971
+                      LinearSVM               0.700  1.000                 0.737        0.875  0.875                 0.909
+                      LogReg_L1               1.000  0.846                 0.622        0.893  0.690                 0.639
+                      LogReg_L2_C0.003        1.000  1.000                 0.850        1.000  0.960                 0.879
+                      LogReg_L2_C0.01         0.857  0.923                 0.842        0.870  0.923                 0.879
+                      MLP                     0.769  1.000                 0.833        0.852  1.000                 0.882
+                      RBF_SVM_PCA50           1.000  1.000                 0.667        1.000  1.000                 1.000
+                      RandomForest            0.548  0.000                 0.000        0.688  0.000                 1.000
+                      kNN_PCA50               0.485  0.000                 0.000        0.885  0.857                 0.000
+G3_Original_HVG2000   GradientBoosting        0.333  1.000                 1.000        0.350  0.935                 0.914
+                      LinearSVM               0.267  0.727                 0.688        0.479  0.893                 0.875
+                      LogReg_L1               0.373  0.708                 0.489        0.389  0.756                 0.561
+                      LogReg_L2_C0.003        0.400  0.889                 0.933        0.677  1.000                 0.906
+                      LogReg_L2_C0.01         0.343  0.818                 0.800        0.556  0.926                 0.857
+                      MLP                     0.218  0.889                 0.769        0.412  0.880                 0.920
+                      RBF_SVM_PCA50           1.000  0.909                 1.000        1.000  1.000                 1.000
+                      RandomForest            0.438  0.000                 1.000        0.552  0.000                 1.000
+                      kNN_PCA50               0.036  0.800                 0.000        0.084  1.000                 0.000
+##################  DONE  03b_stage2_domain_balanced.py  in 23.9 min  ##################
+
+
+##################  START 04_stage3_GSE307415.py  (20:10)  ##################
+Adapt set: TMS 6434 + GSE334868 P2 2298 (59 ABC) + GSE307415 P2 1984 (497 ABC)
+
+================ G1_Orthologue_all: 8754 genes ================
+    fitting stage3_G1_Orthologue_all_LogReg_L2_C0.003.joblib
+    fitting stage3db_G1_Orthologue_all_LogReg_L2_C0.003.joblib
+  LogReg_L2_C0.003   GSE307415 P3 PR-AUC stage1 0.787 | stage2 0.795 | stage2db 0.785 | stage3 0.878 | stage3db 0.879   recall 0.44/0.47/0.44/0.74/0.75 (238 s)
+    fitting stage3_G1_Orthologue_all_LogReg_L2_C0.01.joblib
+    fitting stage3db_G1_Orthologue_all_LogReg_L2_C0.01.joblib
+  LogReg_L2_C0.01    GSE307415 P3 PR-AUC stage1 0.778 | stage2 0.787 | stage2db 0.778 | stage3 0.876 | stage3db 0.877   recall 0.44/0.46/0.44/0.73/0.73 (237 s)
+    fitting stage3_G1_Orthologue_all_LogReg_L1.joblib
+    fitting stage3db_G1_Orthologue_all_LogReg_L1.joblib
+  LogReg_L1          GSE307415 P3 PR-AUC stage1 0.734 | stage2 0.761 | stage2db 0.749 | stage3 0.866 | stage3db 0.879   recall 0.44/0.62/0.54/0.76/0.81 (253 s)
+    fitting stage3_G1_Orthologue_all_LinearSVM.joblib
+    fitting stage3db_G1_Orthologue_all_LinearSVM.joblib
+  LinearSVM          GSE307415 P3 PR-AUC stage1 0.756 | stage2 0.799 | stage2db 0.770 | stage3 0.861 | stage3db 0.863   recall 0.47/0.44/0.40/0.62/0.71 (1843 s)
+    fitting stage3_G1_Orthologue_all_RBF_SVM_PCA50.joblib
+    fitting stage3db_G1_Orthologue_all_RBF_SVM_PCA50.joblib
+  RBF_SVM_PCA50      GSE307415 P3 PR-AUC stage1 0.773 | stage2 0.817 | stage2db 0.685 | stage3 0.903 | stage3db 0.861   recall 0.60/0.57/0.36/0.80/0.83 (287 s)
+    fitting stage3_G1_Orthologue_all_kNN_PCA50.joblib
+    fitting stage3db_G1_Orthologue_all_kNN_PCA50.joblib
+  kNN_PCA50          GSE307415 P3 PR-AUC stage1 0.757 | stage2 0.758 | stage2db 0.688 | stage3 0.874 | stage3db 0.813   recall 0.67/0.66/0.35/0.71/0.80 (201 s)
+    fitting stage3_G1_Orthologue_all_RandomForest.joblib
+    fitting stage3db_G1_Orthologue_all_RandomForest.joblib
+  RandomForest       GSE307415 P3 PR-AUC stage1 0.780 | stage2 0.803 | stage2db 0.799 | stage3 0.879 | stage3db 0.881   recall 0.49/0.23/0.41/0.56/0.71 (348 s)
+    fitting stage3_G1_Orthologue_all_GradientBoosting.joblib
+    fitting stage3db_G1_Orthologue_all_GradientBoosting.joblib
+  GradientBoosting   GSE307415 P3 PR-AUC stage1 0.700 | stage2 0.736 | stage2db 0.738 | stage3 0.905 | stage3db 0.904   recall 0.45/0.51/0.50/0.77/0.79 (555 s)
+    fitting stage3_G1_Orthologue_all_MLP.joblib
+    fitting stage3db_G1_Orthologue_all_MLP.joblib
+  MLP                GSE307415 P3 PR-AUC stage1 0.748 | stage2 0.756 | stage2db 0.698 | stage3 0.880 | stage3db 0.875   recall 0.43/0.50/0.41/0.71/0.71 (328 s)
+
+================ G2_Orthologue_HVG2000: 2000 genes ================
+    fitting stage3_G2_Orthologue_HVG2000_LogReg_L2_C0.003.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_LogReg_L2_C0.003.joblib
+  LogReg_L2_C0.003   GSE307415 P3 PR-AUC stage1 0.763 | stage2 0.780 | stage2db 0.764 | stage3 0.866 | stage3db 0.869   recall 0.47/0.49/0.45/0.76/0.78 (214 s)
+    fitting stage3_G2_Orthologue_HVG2000_LogReg_L2_C0.01.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_LogReg_L2_C0.01.joblib
+  LogReg_L2_C0.01    GSE307415 P3 PR-AUC stage1 0.737 | stage2 0.755 | stage2db 0.743 | stage3 0.858 | stage3db 0.862   recall 0.47/0.48/0.45/0.76/0.76 (214 s)
+    fitting stage3_G2_Orthologue_HVG2000_LogReg_L1.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_LogReg_L1.joblib
+  LogReg_L1          GSE307415 P3 PR-AUC stage1 0.730 | stage2 0.754 | stage2db 0.738 | stage3 0.860 | stage3db 0.871   recall 0.49/0.63/0.52/0.76/0.78 (219 s)
+    fitting stage3_G2_Orthologue_HVG2000_LinearSVM.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_LinearSVM.joblib
+  LinearSVM          GSE307415 P3 PR-AUC stage1 0.712 | stage2 0.765 | stage2db 0.742 | stage3 0.845 | stage3db 0.852   recall 0.48/0.48/0.43/0.67/0.75 (308 s)
+    fitting stage3_G2_Orthologue_HVG2000_RBF_SVM_PCA50.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_RBF_SVM_PCA50.joblib
+  RBF_SVM_PCA50      GSE307415 P3 PR-AUC stage1 0.774 | stage2 0.800 | stage2db 0.748 | stage3 0.886 | stage3db 0.873   recall 0.49/0.49/0.45/0.77/0.82 (264 s)
+    fitting stage3_G2_Orthologue_HVG2000_kNN_PCA50.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_kNN_PCA50.joblib
+  kNN_PCA50          GSE307415 P3 PR-AUC stage1 0.748 | stage2 0.761 | stage2db 0.731 | stage3 0.862 | stage3db 0.834   recall 0.57/0.60/0.43/0.68/0.79 (184 s)
+    fitting stage3_G2_Orthologue_HVG2000_RandomForest.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_RandomForest.joblib
+  RandomForest       GSE307415 P3 PR-AUC stage1 0.773 | stage2 0.805 | stage2db 0.801 | stage3 0.872 | stage3db 0.873   recall 0.57/0.45/0.52/0.64/0.72 (283 s)
+    fitting stage3_G2_Orthologue_HVG2000_GradientBoosting.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_GradientBoosting.joblib
+  GradientBoosting   GSE307415 P3 PR-AUC stage1 0.722 | stage2 0.745 | stage2db 0.742 | stage3 0.887 | stage3db 0.892   recall 0.57/0.55/0.54/0.77/0.78 (279 s)
+    fitting stage3_G2_Orthologue_HVG2000_MLP.joblib
+    fitting stage3db_G2_Orthologue_HVG2000_MLP.joblib
+  MLP                GSE307415 P3 PR-AUC stage1 0.734 | stage2 0.761 | stage2db 0.721 | stage3 0.856 | stage3db 0.864   recall 0.46/0.48/0.45/0.72/0.75 (230 s)
+
+================ G3_Original_HVG2000: 2000 genes ================
+    fitting stage3_G3_Original_HVG2000_LogReg_L2_C0.003.joblib
+    fitting stage3db_G3_Original_HVG2000_LogReg_L2_C0.003.joblib
+  LogReg_L2_C0.003   GSE307415 P3 PR-AUC stage1 0.658 | stage2 0.749 | stage2db 0.719 | stage3 0.899 | stage3db 0.901   recall 0.34/0.38/0.34/0.78/0.81 (212 s)
+    fitting stage3_G3_Original_HVG2000_LogReg_L2_C0.01.joblib
+    fitting stage3db_G3_Original_HVG2000_LogReg_L2_C0.01.joblib
+  LogReg_L2_C0.01    GSE307415 P3 PR-AUC stage1 0.596 | stage2 0.699 | stage2db 0.678 | stage3 0.895 | stage3db 0.896   recall 0.31/0.35/0.33/0.78/0.80 (212 s)
+    fitting stage3_G3_Original_HVG2000_LogReg_L1.joblib
+    fitting stage3db_G3_Original_HVG2000_LogReg_L1.joblib
+  LogReg_L1          GSE307415 P3 PR-AUC stage1 0.660 | stage2 0.742 | stage2db 0.732 | stage3 0.866 | stage3db 0.877   recall 0.40/0.59/0.54/0.75/0.79 (217 s)
+    fitting stage3_G3_Original_HVG2000_LinearSVM.joblib
+    fitting stage3db_G3_Original_HVG2000_LinearSVM.joblib
+  LinearSVM          GSE307415 P3 PR-AUC stage1 0.579 | stage2 0.710 | stage2db 0.691 | stage3 0.875 | stage3db 0.882   recall 0.31/0.35/0.28/0.70/0.77 (287 s)
+    fitting stage3_G3_Original_HVG2000_RBF_SVM_PCA50.joblib
+    fitting stage3db_G3_Original_HVG2000_RBF_SVM_PCA50.joblib
+  RBF_SVM_PCA50      GSE307415 P3 PR-AUC stage1 0.748 | stage2 0.778 | stage2db 0.728 | stage3 0.887 | stage3db 0.895   recall 0.35/0.35/0.56/0.77/0.85 (263 s)
+    fitting stage3_G3_Original_HVG2000_kNN_PCA50.joblib
+    fitting stage3db_G3_Original_HVG2000_kNN_PCA50.joblib
+  kNN_PCA50          GSE307415 P3 PR-AUC stage1 0.733 | stage2 0.770 | stage2db 0.756 | stage3 0.875 | stage3db 0.864   recall 0.58/0.57/0.58/0.72/0.80 (186 s)
+    fitting stage3_G3_Original_HVG2000_RandomForest.joblib
+    fitting stage3db_G3_Original_HVG2000_RandomForest.joblib
+  RandomForest       GSE307415 P3 PR-AUC stage1 0.726 | stage2 0.788 | stage2db 0.778 | stage3 0.896 | stage3db 0.890   recall 0.46/0.28/0.40/0.64/0.71 (278 s)
+    fitting stage3_G3_Original_HVG2000_GradientBoosting.joblib
+    fitting stage3db_G3_Original_HVG2000_GradientBoosting.joblib
+  GradientBoosting   GSE307415 P3 PR-AUC stage1 0.624 | stage2 0.712 | stage2db 0.707 | stage3 0.903 | stage3db 0.916   recall 0.43/0.45/0.44/0.78/0.79 (272 s)
+    fitting stage3_G3_Original_HVG2000_MLP.joblib
+    fitting stage3db_G3_Original_HVG2000_MLP.joblib
+  MLP                GSE307415 P3 PR-AUC stage1 0.717 | stage2 0.759 | stage2db 0.687 | stage3 0.887 | stage3db 0.889   recall 0.36/0.37/0.31/0.77/0.76 (229 s)
+
+========== PR_AUC | labels = sorted ==========
+test                                   GSE307415_P1                                                         GSE307415_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.715        0.744          0.744        0.901          0.900        0.700        0.736          0.738        0.905          0.904
+                      LinearSVM               0.750        0.780          0.758        0.856          0.861        0.756        0.799          0.770        0.861          0.863
+                      LogReg_L1               0.729        0.756          0.744        0.864          0.874        0.734        0.761          0.749        0.866          0.879
+                      LogReg_L2_C0.003        0.774        0.780          0.770        0.878          0.880        0.787        0.795          0.785        0.878          0.879
+                      LogReg_L2_C0.01         0.768        0.774          0.766        0.878          0.879        0.778        0.787          0.778        0.876          0.877
+                      MLP                     0.727        0.750          0.697        0.883          0.878        0.748        0.756          0.698        0.880          0.875
+                      RBF_SVM_PCA50           0.769        0.799          0.663        0.905          0.851        0.773        0.817          0.685        0.903          0.861
+                      RandomForest            0.762        0.785          0.786        0.867          0.868        0.780        0.803          0.799        0.879          0.881
+                      kNN_PCA50               0.740        0.759          0.678        0.857          0.801        0.757        0.758          0.688        0.874          0.813
+G2_Orthologue_HVG2000 GradientBoosting        0.731        0.747          0.752        0.891          0.899        0.722        0.745          0.742        0.887          0.892
+                      LinearSVM               0.692        0.752          0.725        0.848          0.853        0.712        0.765          0.742        0.845          0.852
+                      LogReg_L1               0.736        0.753          0.738        0.858          0.872        0.730        0.754          0.738        0.860          0.871
+                      LogReg_L2_C0.003        0.743        0.759          0.747        0.867          0.869        0.763        0.780          0.764        0.866          0.869
+                      LogReg_L2_C0.01         0.716        0.738          0.728        0.863          0.866        0.737        0.755          0.743        0.858          0.862
+                      MLP                     0.725        0.743          0.712        0.855          0.866        0.734        0.761          0.721        0.856          0.864
+                      RBF_SVM_PCA50           0.763        0.792          0.731        0.902          0.876        0.774        0.800          0.748        0.886          0.873
+                      RandomForest            0.768        0.786          0.786        0.857          0.865        0.773        0.805          0.801        0.872          0.873
+                      kNN_PCA50               0.726        0.755          0.724        0.871          0.831        0.748        0.761          0.731        0.862          0.834
+G3_Original_HVG2000   GradientBoosting        0.648        0.724          0.726        0.918          0.920        0.624        0.712          0.707        0.903          0.916
+                      LinearSVM               0.585        0.701          0.675        0.877          0.879        0.579        0.710          0.691        0.875          0.882
+                      LogReg_L1               0.665        0.738          0.736        0.865          0.880        0.660        0.742          0.732        0.866          0.877
+                      LogReg_L2_C0.003        0.649        0.729          0.692        0.895          0.895        0.658        0.749          0.719        0.899          0.901
+                      LogReg_L2_C0.01         0.597        0.687          0.659        0.891          0.891        0.596        0.699          0.678        0.895          0.896
+                      MLP                     0.706        0.735          0.672        0.899          0.902        0.717        0.759          0.687        0.887          0.889
+                      RBF_SVM_PCA50           0.724        0.762          0.742        0.892          0.899        0.748        0.778          0.728        0.887          0.895
+                      RandomForest            0.736        0.789          0.780        0.891          0.892        0.726        0.788          0.778        0.896          0.890
+                      kNN_PCA50               0.720        0.759          0.756        0.882          0.862        0.733        0.770          0.756        0.875          0.864
+
+========== ROC_AUC | labels = sorted ==========
+test                                   GSE307415_P1                                                         GSE307415_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.846        0.855          0.857        0.956          0.958        0.836        0.854          0.857        0.955          0.953
+                      LinearSVM               0.865        0.879          0.870        0.922          0.931        0.869        0.894          0.881        0.928          0.937
+                      LogReg_L1               0.845        0.857          0.853        0.924          0.937        0.850        0.862          0.857        0.926          0.935
+                      LogReg_L2_C0.003        0.877        0.879          0.873        0.941          0.943        0.887        0.892          0.886        0.943          0.943
+                      LogReg_L2_C0.01         0.874        0.876          0.871        0.940          0.941        0.883        0.888          0.883        0.941          0.942
+                      MLP                     0.855        0.864          0.825        0.948          0.937        0.864        0.870          0.829        0.946          0.938
+                      RBF_SVM_PCA50           0.846        0.892          0.794        0.948          0.929        0.837        0.896          0.799        0.946          0.928
+                      RandomForest            0.869        0.886          0.886        0.948          0.947        0.874        0.890          0.889        0.947          0.948
+                      kNN_PCA50               0.858        0.873          0.821        0.936          0.918        0.863        0.871          0.828        0.944          0.921
+G2_Orthologue_HVG2000 GradientBoosting        0.855        0.859          0.865        0.948          0.952        0.848        0.858          0.860        0.943          0.945
+                      LinearSVM               0.837        0.865          0.854        0.921          0.930        0.841        0.874          0.864        0.912          0.921
+                      LogReg_L1               0.852        0.855          0.850        0.922          0.936        0.855        0.860          0.852        0.922          0.932
+                      LogReg_L2_C0.003        0.865        0.872          0.863        0.937          0.939        0.872        0.883          0.873        0.931          0.932
+                      LogReg_L2_C0.01         0.851        0.859          0.852        0.934          0.935        0.857        0.870          0.862        0.924          0.925
+                      MLP                     0.851        0.862          0.843        0.930          0.937        0.861        0.872          0.853        0.930          0.933
+                      RBF_SVM_PCA50           0.835        0.875          0.810        0.948          0.936        0.833        0.872          0.824        0.935          0.931
+                      RandomForest            0.873        0.889          0.889        0.940          0.942        0.874        0.893          0.892        0.940          0.942
+                      kNN_PCA50               0.846        0.863          0.825        0.943          0.917        0.857        0.870          0.843        0.937          0.921
+G3_Original_HVG2000   GradientBoosting        0.788        0.823          0.824        0.964          0.967        0.770        0.811          0.818        0.951          0.959
+                      LinearSVM               0.769        0.829          0.814        0.927          0.938        0.773        0.833          0.831        0.922          0.937
+                      LogReg_L1               0.822        0.847          0.850        0.926          0.940        0.822        0.851          0.844        0.929          0.938
+                      LogReg_L2_C0.003        0.821        0.854          0.828        0.949          0.950        0.831        0.864          0.846        0.951          0.952
+                      LogReg_L2_C0.01         0.794        0.827          0.805        0.947          0.947        0.802        0.838          0.824        0.947          0.948
+                      MLP                     0.847        0.861          0.821        0.949          0.952        0.852        0.868          0.826        0.949          0.950
+                      RBF_SVM_PCA50           0.825        0.847          0.841        0.943          0.944        0.829        0.849          0.824        0.941          0.943
+                      RandomForest            0.855        0.880          0.874        0.952          0.952        0.844        0.876          0.864        0.951          0.948
+                      kNN_PCA50               0.851        0.872          0.867        0.944          0.936        0.848        0.874          0.860        0.942          0.935
+
+========== recall | labels = sorted ==========
+test                                   GSE307415_P1                                                         GSE307415_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.467        0.519          0.523        0.765          0.797        0.449        0.509          0.497        0.775          0.791
+                      LinearSVM               0.485        0.449          0.406        0.640          0.730        0.467        0.439          0.398        0.620          0.706
+                      LogReg_L1               0.473        0.616          0.553        0.761          0.807        0.445        0.622          0.543        0.761          0.809
+                      LogReg_L2_C0.003        0.437        0.483          0.437        0.740          0.777        0.437        0.475          0.445        0.736          0.746
+                      LogReg_L2_C0.01         0.441        0.477          0.435        0.744          0.761        0.443        0.463          0.441        0.726          0.730
+                      MLP                     0.416        0.523          0.384        0.722          0.736        0.429        0.501          0.408        0.708          0.714
+                      RBF_SVM_PCA50           0.616        0.565          0.326        0.805          0.839        0.602        0.571          0.360        0.801          0.827
+                      RandomForest            0.507        0.213          0.394        0.543          0.676        0.489        0.233          0.406        0.561          0.708
+                      kNN_PCA50               0.670        0.652          0.348        0.692          0.767        0.670        0.662          0.348        0.712          0.799
+G2_Orthologue_HVG2000 GradientBoosting        0.584        0.563          0.563        0.757          0.781        0.567        0.551          0.537        0.771          0.779
+                      LinearSVM               0.457        0.507          0.437        0.682          0.740        0.477        0.477          0.429        0.672          0.746
+                      LogReg_L1               0.523        0.624          0.537        0.744          0.793        0.491        0.626          0.523        0.757          0.783
+                      LogReg_L2_C0.003        0.465        0.519          0.485        0.765          0.779        0.469        0.487          0.449        0.761          0.777
+                      LogReg_L2_C0.01         0.467        0.495          0.483        0.765          0.767        0.473        0.477          0.447        0.759          0.763
+                      MLP                     0.475        0.493          0.465        0.728          0.728        0.463        0.477          0.447        0.720          0.751
+                      RBF_SVM_PCA50           0.495        0.497          0.467        0.781          0.835        0.489        0.489          0.455        0.769          0.825
+                      RandomForest            0.553        0.429          0.529        0.624          0.694        0.571        0.447          0.519        0.636          0.718
+                      kNN_PCA50               0.571        0.581          0.467        0.696          0.797        0.573        0.598          0.431        0.684          0.793
+G3_Original_HVG2000   GradientBoosting        0.421        0.443          0.465        0.801          0.813        0.435        0.455          0.439        0.781          0.793
+                      LinearSVM               0.320        0.384          0.304        0.724          0.771        0.306        0.350          0.284        0.698          0.771
+                      LogReg_L1               0.410        0.594          0.545        0.753          0.817        0.400        0.586          0.535        0.751          0.787
+                      LogReg_L2_C0.003        0.352        0.370          0.354        0.793          0.815        0.340        0.382          0.338        0.779          0.809
+                      LogReg_L2_C0.01         0.334        0.370          0.350        0.787          0.807        0.308        0.354          0.328        0.777          0.801
+                      MLP                     0.386        0.402          0.340        0.789          0.777        0.364        0.370          0.306        0.771          0.761
+                      RBF_SVM_PCA50           0.338        0.346          0.573        0.789          0.867        0.354        0.350          0.559        0.767          0.847
+                      RandomForest            0.455        0.254          0.384        0.628          0.712        0.465        0.276          0.396        0.638          0.712
+                      kNN_PCA50               0.586        0.577          0.575        0.736          0.821        0.577        0.565          0.581        0.724          0.801
+
+========== precision | labels = sorted ==========
+test                                   GSE307415_P1                                                         GSE307415_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.814        0.832          0.858        0.900          0.890        0.782        0.814          0.834        0.893          0.885
+                      LinearSVM               0.873        0.910          0.894        0.933          0.871        0.882        0.932          0.938        0.931          0.875
+                      LogReg_L1               0.855        0.777          0.828        0.833          0.777        0.850        0.780          0.821        0.827          0.784
+                      LogReg_L2_C0.003        0.897        0.906          0.900        0.860          0.867        0.931        0.925          0.936        0.876          0.869
+                      LogReg_L2_C0.01         0.883        0.905          0.896        0.856          0.857        0.928        0.931          0.936        0.864          0.856
+                      MLP                     0.873        0.836          0.823        0.886          0.886        0.930        0.825          0.875        0.896          0.896
+                      RBF_SVM_PCA50           0.843        0.870          0.866        0.862          0.735        0.849        0.910          0.923        0.892          0.745
+                      RandomForest            0.903        0.914          0.920        0.934          0.894        0.910        0.943          0.918        0.927          0.898
+                      kNN_PCA50               0.753        0.770          0.874        0.862          0.736        0.787        0.778          0.901        0.898          0.763
+G2_Orthologue_HVG2000 GradientBoosting        0.730        0.809          0.798        0.891          0.886        0.742        0.811          0.797        0.865          0.864
+                      LinearSVM               0.759        0.878          0.848        0.894          0.809        0.798        0.868          0.852        0.879          0.814
+                      LogReg_L1               0.831        0.751          0.819        0.822          0.791        0.827        0.760          0.820        0.825          0.784
+                      LogReg_L2_C0.003        0.868        0.869          0.858        0.819          0.795        0.876        0.861          0.868        0.820          0.801
+                      LogReg_L2_C0.01         0.811        0.837          0.845        0.800          0.784        0.833        0.837          0.844        0.795          0.788
+                      MLP                     0.837        0.851          0.819        0.838          0.834        0.833        0.881          0.816        0.834          0.848
+                      RBF_SVM_PCA50           0.888        0.898          0.913        0.868          0.760        0.900        0.924          0.911        0.886          0.748
+                      RandomForest            0.865        0.906          0.889        0.906          0.882        0.871        0.917          0.899        0.908          0.886
+                      kNN_PCA50               0.833        0.823          0.924        0.883          0.742        0.856        0.874          0.934        0.909          0.748
+G3_Original_HVG2000   GradientBoosting        0.741        0.853          0.862        0.907          0.912        0.695        0.853          0.829        0.886          0.893
+                      LinearSVM               0.704        0.876          0.878        0.914          0.844        0.724        0.866          0.865        0.916          0.845
+                      LogReg_L1               0.742        0.776          0.790        0.827          0.791        0.743        0.744          0.780        0.827          0.788
+                      LogReg_L2_C0.003        0.810        0.889          0.898        0.862          0.832        0.833        0.900          0.898        0.851          0.836
+                      LogReg_L2_C0.01         0.748        0.868          0.861        0.835          0.805        0.743        0.854          0.845        0.837          0.809
+                      MLP                     0.877        0.901          0.876        0.852          0.871        0.866        0.939          0.910        0.851          0.863
+                      RBF_SVM_PCA50           0.894        0.905          0.748        0.881          0.807        0.926        0.941          0.726        0.884          0.811
+                      RandomForest            0.796        0.933          0.897        0.923          0.903        0.811        0.926          0.934        0.930          0.908
+                      kNN_PCA50               0.768        0.880          0.869        0.895          0.803        0.804        0.901          0.868        0.905          0.801
+
+========== PR_AUC | labels = cluster ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                             TMS_test                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                                                                                          
+G1_Orthologue_all     GradientBoosting        0.349        0.337          0.354        0.333          0.354        0.488        0.563          0.574        0.633          0.591        0.993        0.991          0.992        0.992          0.992
+                      LinearSVM               0.465        0.518          0.509        0.386          0.368        0.588        0.689          0.682        0.615          0.604        0.994        0.993          0.993        0.991          0.992
+                      LogReg_L1               0.401        0.469          0.462        0.408          0.456        0.448        0.583          0.625        0.641          0.657        0.989        0.989          0.988        0.988          0.986
+                      LogReg_L2_C0.003        0.496        0.544          0.552        0.442          0.427        0.632        0.697          0.716        0.637          0.651        0.994        0.994          0.994        0.993          0.992
+                      LogReg_L2_C0.01         0.479        0.540          0.542        0.403          0.401        0.614        0.692          0.705        0.615          0.627        0.994        0.994          0.993        0.993          0.992
+                      MLP                     0.283        0.458          0.446        0.402          0.166        0.402        0.674          0.567        0.600          0.423        0.992        0.991          0.990        0.991          0.990
+                      RBF_SVM_PCA50           0.229        0.562          0.448        0.531          0.405        0.158        0.758          0.658        0.759          0.558        0.997        0.997          0.986        0.996          0.985
+                      RandomForest            0.279        0.366          0.409        0.250          0.399        0.551        0.507          0.611        0.475          0.611        0.991        0.991          0.990        0.991          0.990
+                      kNN_PCA50               0.292        0.151          0.027        0.233          0.027        0.334        0.376          0.029        0.402          0.029        0.995        0.996          0.976        0.996          0.980
+G2_Orthologue_HVG2000 GradientBoosting        0.329        0.345          0.359        0.258          0.331        0.462        0.574          0.563        0.550          0.581        0.991        0.990          0.991        0.990          0.993
+                      LinearSVM               0.351        0.472          0.440        0.250          0.228        0.503        0.640          0.633        0.564          0.538        0.991        0.991          0.991        0.988          0.987
+                      LogReg_L1               0.408        0.451          0.431        0.422          0.396        0.473        0.571          0.599        0.628          0.648        0.987        0.988          0.987        0.988          0.986
+                      LogReg_L2_C0.003        0.445        0.495          0.484        0.355          0.333        0.588        0.651          0.673        0.607          0.618        0.993        0.993          0.992        0.991          0.989
+                      LogReg_L2_C0.01         0.394        0.474          0.469        0.255          0.251        0.544        0.634          0.653        0.549          0.564        0.992        0.992          0.992        0.988          0.987
+                      MLP                     0.319        0.433          0.349        0.282          0.260        0.498        0.581          0.501        0.493          0.481        0.991        0.990          0.991        0.990          0.988
+                      RBF_SVM_PCA50           0.439        0.530          0.383        0.484          0.277        0.530        0.711          0.581        0.683          0.486        0.995        0.995          0.989        0.995          0.985
+                      RandomForest            0.367        0.394          0.369        0.336          0.380        0.602        0.569          0.583        0.559          0.595        0.991        0.991          0.990        0.991          0.989
+                      kNN_PCA50               0.328        0.108          0.027        0.056          0.027        0.444        0.361          0.033        0.347          0.030        0.994        0.995          0.983        0.993          0.981
+G3_Original_HVG2000   GradientBoosting        0.347        0.353          0.394        0.317          0.361        0.507        0.555          0.593        0.586          0.615        0.993        0.992          0.992        0.992          0.992
+                      LinearSVM               0.236        0.393          0.421        0.300          0.310        0.407        0.621          0.659        0.593          0.570        0.991        0.992          0.992        0.990          0.989
+                      LogReg_L1               0.428        0.443          0.473        0.420          0.425        0.522        0.599          0.646        0.663          0.692        0.987        0.988          0.987        0.988          0.985
+                      LogReg_L2_C0.003        0.313        0.486          0.527        0.381          0.402        0.471        0.700          0.725        0.667          0.649        0.992        0.992          0.992        0.991          0.990
+                      LogReg_L2_C0.01         0.248        0.444          0.481        0.298          0.318        0.390        0.659          0.687        0.604          0.584        0.992        0.992          0.992        0.989          0.989
+                      MLP                     0.178        0.374          0.388        0.269          0.290        0.321        0.643          0.626        0.570          0.542        0.989        0.991          0.989        0.989          0.989
+                      RBF_SVM_PCA50           0.408        0.573          0.357        0.530          0.318        0.621        0.795          0.603        0.767          0.644        0.994        0.994          0.991        0.994          0.992
+                      RandomForest            0.431        0.415          0.476        0.348          0.452        0.689        0.575          0.686        0.586          0.710        0.993        0.994          0.993        0.993          0.992
+                      kNN_PCA50               0.296        0.289          0.041        0.302          0.057        0.589        0.544          0.037        0.526          0.048        0.990        0.991          0.987        0.991          0.987
+
+========== ROC_AUC | labels = cluster ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                             TMS_test                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                                                                                          
+G1_Orthologue_all     GradientBoosting        0.891        0.892          0.905        0.873          0.883        0.917        0.924          0.945        0.930          0.934        0.998        0.997          0.998        0.998          0.998
+                      LinearSVM               0.905        0.902          0.919        0.865          0.881        0.929        0.951          0.958        0.929          0.941        0.997        0.996          0.997        0.996          0.997
+                      LogReg_L1               0.918        0.917          0.921        0.902          0.906        0.933        0.945          0.948        0.943          0.952        0.996        0.996          0.995        0.996          0.995
+                      LogReg_L2_C0.003        0.911        0.932          0.938        0.896          0.897        0.946        0.965          0.970        0.953          0.955        0.997        0.997          0.997        0.997          0.997
+                      LogReg_L2_C0.01         0.907        0.929          0.932        0.884          0.885        0.940        0.963          0.966        0.944          0.947        0.997        0.997          0.997        0.997          0.997
+                      MLP                     0.838        0.908          0.920        0.891          0.807        0.855        0.955          0.928        0.919          0.859        0.997        0.996          0.996        0.997          0.996
+                      RBF_SVM_PCA50           0.909        0.950          0.924        0.922          0.904        0.847        0.976          0.953        0.970          0.931        0.999        0.999          0.996        0.999          0.996
+                      RandomForest            0.905        0.906          0.927        0.879          0.920        0.940        0.910          0.954        0.888          0.940        0.997        0.997          0.997        0.998          0.997
+                      kNN_PCA50               0.844        0.632          0.499        0.718          0.494        0.855        0.726          0.500        0.734          0.499        0.999        0.999          0.994        0.999          0.996
+G2_Orthologue_HVG2000 GradientBoosting        0.880        0.887          0.896        0.845          0.867        0.909        0.928          0.930        0.901          0.923        0.997        0.997          0.997        0.997          0.998
+                      LinearSVM               0.879        0.900          0.908        0.864          0.874        0.905        0.932          0.937        0.920          0.929        0.997        0.997          0.997        0.996          0.996
+                      LogReg_L1               0.918        0.914          0.915        0.892          0.897        0.938        0.943          0.943        0.933          0.938        0.995        0.996          0.995        0.996          0.995
+                      LogReg_L2_C0.003        0.893        0.921          0.921        0.875          0.876        0.931        0.948          0.954        0.929          0.935        0.998        0.998          0.998        0.997          0.997
+                      LogReg_L2_C0.01         0.884        0.913          0.911        0.851          0.850        0.918        0.941          0.946        0.917          0.923        0.998        0.997          0.997        0.996          0.996
+                      MLP                     0.827        0.895          0.852        0.838          0.801        0.893        0.925          0.907        0.893          0.890        0.997        0.997          0.997        0.996          0.997
+                      RBF_SVM_PCA50           0.810        0.912          0.870        0.880          0.838        0.873        0.956          0.912        0.933          0.890        0.999        0.999          0.997        0.999          0.996
+                      RandomForest            0.904        0.916          0.920        0.890          0.904        0.934        0.948          0.959        0.923          0.945        0.997        0.997          0.997        0.998          0.997
+                      kNN_PCA50               0.827        0.621          0.499        0.569          0.462        0.882        0.751          0.504        0.739          0.499        0.999        0.999          0.996        0.999          0.995
+G3_Original_HVG2000   GradientBoosting        0.902        0.903          0.917        0.885          0.895        0.929        0.934          0.939        0.937          0.947        0.998        0.997          0.998        0.997          0.998
+                      LinearSVM               0.825        0.875          0.904        0.861          0.876        0.889        0.944          0.947        0.932          0.937        0.997        0.997          0.997        0.997          0.996
+                      LogReg_L1               0.914        0.910          0.917        0.910          0.916        0.940        0.946          0.948        0.945          0.954        0.995        0.995          0.994        0.995          0.994
+                      LogReg_L2_C0.003        0.842        0.909          0.925        0.888          0.899        0.923        0.959          0.962        0.944          0.945        0.997        0.997          0.997        0.997          0.997
+                      LogReg_L2_C0.01         0.822        0.894          0.909        0.868          0.878        0.906        0.951          0.954        0.928          0.931        0.997        0.997          0.997        0.997          0.996
+                      MLP                     0.786        0.872          0.873        0.830          0.830        0.880        0.933          0.928        0.923          0.913        0.996        0.997          0.997        0.997          0.997
+                      RBF_SVM_PCA50           0.824        0.910          0.874        0.906          0.862        0.919        0.954          0.935        0.951          0.928        0.998        0.998          0.997        0.999          0.998
+                      RandomForest            0.925        0.914          0.922        0.873          0.908        0.959        0.924          0.965        0.922          0.956        0.998        0.998          0.998        0.998          0.998
+                      kNN_PCA50               0.840        0.774          0.507        0.798          0.519        0.921        0.853          0.508        0.817          0.511        0.998        0.998          0.998        0.998          0.998
+
+========== recall | labels = cluster ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                             TMS_test                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                                                                                          
+G1_Orthologue_all     GradientBoosting        0.206        0.162          0.279        0.147          0.279        0.336        0.267          0.379        0.319          0.431        0.980        0.979          0.975        0.979          0.975
+                      LinearSVM               0.221        0.324          0.250        0.279          0.353        0.233        0.457          0.397        0.440          0.431        0.979        0.963          0.969        0.944          0.968
+                      LogReg_L1               0.015        0.250          0.529        0.250          0.574        0.181        0.448          0.629        0.466          0.612        0.971        0.979          0.966        0.979          0.960
+                      LogReg_L2_C0.003        0.118        0.221          0.309        0.309          0.397        0.207        0.328          0.422        0.353          0.414        0.978        0.979          0.975        0.981          0.973
+                      LogReg_L2_C0.01         0.132        0.250          0.368        0.353          0.397        0.207        0.353          0.440        0.379          0.431        0.979        0.979          0.975        0.980          0.973
+                      MLP                     0.132        0.309          0.044        0.368          0.088        0.129        0.448          0.129        0.405          0.129        0.974        0.980          0.979        0.970          0.973
+                      RBF_SVM_PCA50           0.015        0.235          0.059        0.176          0.088        0.009        0.379          0.095        0.319          0.138        0.988        0.986          0.963        0.983          0.963
+                      RandomForest            0.176        0.000          0.000        0.000          0.000        0.293        0.000          0.000        0.000          0.000        0.975        0.961          0.973        0.956          0.966
+                      kNN_PCA50               0.309        0.000          0.000        0.000          0.000        0.190        0.026          0.000        0.017          0.000        0.989        0.986          0.949        0.986          0.955
+G2_Orthologue_HVG2000 GradientBoosting        0.338        0.221          0.279        0.132          0.279        0.474        0.302          0.405        0.259          0.405        0.973        0.979          0.976        0.979          0.979
+                      LinearSVM               0.176        0.235          0.309        0.147          0.309        0.259        0.457          0.448        0.397          0.431        0.970        0.969          0.966        0.951          0.961
+                      LogReg_L1               0.176        0.250          0.500        0.265          0.500        0.302        0.414          0.612        0.483          0.560        0.971        0.978          0.968        0.979          0.965
+                      LogReg_L2_C0.003        0.147        0.191          0.353        0.235          0.368        0.276        0.345          0.466        0.336          0.509        0.970        0.981          0.971        0.984          0.966
+                      LogReg_L2_C0.01         0.147        0.250          0.338        0.235          0.353        0.250        0.371          0.474        0.371          0.474        0.970        0.978          0.974        0.978          0.961
+                      MLP                     0.206        0.088          0.103        0.118          0.147        0.328        0.207          0.216        0.207          0.216        0.973        0.975          0.973        0.974          0.966
+                      RBF_SVM_PCA50           0.147        0.162          0.029        0.074          0.088        0.078        0.362          0.086        0.267          0.078        0.984        0.981          0.970        0.984          0.969
+                      RandomForest            0.368        0.000          0.000        0.000          0.000        0.560        0.000          0.078        0.000          0.052        0.976        0.974          0.970        0.971          0.970
+                      kNN_PCA50               0.309        0.015          0.000        0.000          0.000        0.302        0.069          0.000        0.060          0.000        0.980        0.985          0.942        0.979          0.945
+G3_Original_HVG2000   GradientBoosting        0.485        0.162          0.279        0.132          0.294        0.586        0.310          0.388        0.276          0.405        0.978        0.976          0.975        0.981          0.979
+                      LinearSVM               0.265        0.132          0.191        0.162          0.294        0.319        0.353          0.388        0.345          0.388        0.978        0.974          0.969        0.955          0.961
+                      LogReg_L1               0.529        0.353          0.529        0.338          0.559        0.578        0.474          0.603        0.474          0.612        0.970        0.976          0.970        0.978          0.966
+                      LogReg_L2_C0.003        0.221        0.147          0.294        0.265          0.441        0.293        0.310          0.483        0.328          0.509        0.974        0.979          0.975        0.976          0.970
+                      LogReg_L2_C0.01         0.250        0.176          0.309        0.235          0.353        0.284        0.353          0.483        0.388          0.466        0.971        0.979          0.976        0.978          0.969
+                      MLP                     0.279        0.162          0.206        0.176          0.294        0.293        0.284          0.310        0.259          0.336        0.969        0.979          0.976        0.974          0.969
+                      RBF_SVM_PCA50           0.059        0.250          0.088        0.206          0.132        0.241        0.431          0.224        0.414          0.284        0.975        0.980          0.979        0.981          0.984
+                      RandomForest            0.559        0.000          0.029        0.000          0.029        0.681        0.009          0.121        0.000          0.138        0.980        0.969          0.974        0.971          0.973
+                      kNN_PCA50               0.809        0.074          0.000        0.059          0.015        0.802        0.233          0.000        0.250          0.017        0.985        0.980          0.979        0.978          0.983
+
+========== precision | labels = cluster ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                             TMS_test                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                                                                                          
+G1_Orthologue_all     GradientBoosting        0.609        0.733          0.442        0.588          0.452        0.629        0.886          0.800        0.902          0.806        0.933        0.922          0.933        0.922          0.945
+                      LinearSVM               0.750        0.786          0.773        0.704          0.545        0.931        0.914          0.920        0.879          0.847        0.964        0.981          0.974        0.979          0.958
+                      LogReg_L1               1.000        0.739          0.400        0.607          0.411        0.700        0.703          0.549        0.844          0.657        0.949        0.897          0.932        0.903          0.940
+                      LogReg_L2_C0.003        0.889        0.882          0.875        0.808          0.614        0.960        0.974          0.925        0.953          0.873        0.974        0.967          0.971        0.959          0.964
+                      LogReg_L2_C0.01         0.900        0.850          0.806        0.686          0.587        0.960        0.953          0.911        0.880          0.862        0.973        0.967          0.971        0.954          0.962
+                      MLP                     0.600        0.677          0.750        0.568          0.545        1.000        0.912          1.000        0.855          0.938        0.946        0.895          0.934        0.951          0.934
+                      RBF_SVM_PCA50           1.000        0.889          1.000        0.923          0.857        1.000        1.000          1.000        1.000          0.941        0.954        0.958          0.917        0.962          0.904
+                      RandomForest            0.429        0.000          0.000        0.000          0.000        0.773        0.000          0.000        0.000          0.000        0.942        0.958          0.947        0.951          0.952
+                      kNN_PCA50               0.382        0.000          0.000        0.000          0.000        0.710        1.000          0.000        1.000          0.000        0.942        0.949          0.917        0.953          0.929
+G2_Orthologue_HVG2000 GradientBoosting        0.397        0.714          0.380        0.500          0.339        0.534        0.875          0.770        0.857          0.758        0.934        0.926          0.940        0.919          0.940
+                      LinearSVM               0.750        0.889          0.700        0.294          0.288        0.811        0.855          0.867        0.754          0.641        0.940        0.961          0.962        0.957          0.942
+                      LogReg_L1               0.667        0.680          0.366        0.581          0.354        0.761        0.667          0.542        0.812          0.663        0.940        0.888          0.927        0.899          0.932
+                      LogReg_L2_C0.003        0.909        0.929          0.774        0.667          0.446        0.914        0.909          0.794        0.886          0.797        0.955        0.951          0.962        0.935          0.948
+                      LogReg_L2_C0.01         0.833        0.850          0.742        0.356          0.316        0.806        0.860          0.821        0.782          0.671        0.945        0.950          0.956        0.921          0.934
+                      MLP                     0.778        0.857          0.778        0.533          0.588        0.776        0.960          0.862        0.828          0.926        0.942        0.941          0.931        0.938          0.946
+                      RBF_SVM_PCA50           1.000        0.917          0.667        0.833          0.857        1.000        1.000          0.909        1.000          1.000        0.954        0.944          0.922        0.955          0.901
+                      RandomForest            0.362        0.000          0.000        0.000          0.000        0.619        0.000          0.900        0.000          1.000        0.939        0.954          0.939        0.946          0.948
+                      kNN_PCA50               0.389        0.500          0.000        0.000          0.000        0.778        0.889          0.000        1.000          0.000        0.948        0.957          0.957        0.960          0.951
+G3_Original_HVG2000   GradientBoosting        0.300        0.524          0.559        0.529          0.513        0.395        0.800          0.804        0.889          0.870        0.942        0.930          0.943        0.934          0.941
+                      LinearSVM               0.305        0.600          0.619        0.524          0.345        0.561        0.891          0.900        0.909          0.750        0.942        0.956          0.962        0.961          0.947
+                      LogReg_L1               0.333        0.600          0.379        0.575          0.384        0.421        0.733          0.530        0.821          0.696        0.956        0.902          0.932        0.902          0.936
+                      LogReg_L2_C0.003        0.469        0.833          0.769        0.692          0.500        0.756        0.973          0.933        0.950          0.747        0.956        0.943          0.958        0.937          0.954
+                      LogReg_L2_C0.01         0.386        0.800          0.656        0.421          0.348        0.623        0.932          0.903        0.865          0.730        0.949        0.936          0.946        0.916          0.932
+                      MLP                     0.275        0.733          0.737        0.522          0.541        0.515        0.917          0.923        0.882          0.848        0.930        0.932          0.930        0.939          0.935
+                      RBF_SVM_PCA50           1.000        0.895          0.857        0.778          0.600        0.966        1.000          1.000        0.980          0.943        0.953        0.955          0.937        0.952          0.935
+                      RandomForest            0.365        0.000          1.000        0.000          1.000        0.556        1.000          1.000        0.000          1.000        0.947        0.970          0.954        0.963          0.954
+                      kNN_PCA50               0.069        0.714          0.000        0.800          1.000        0.168        1.000          0.000        1.000          1.000        0.931        0.939          0.934        0.941          0.938
+
+========== PR_AUC | labels = highconf ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.664        0.794          0.879        0.728          0.825        0.723        0.932          0.935        0.912          0.941
+                      LinearSVM               0.583        0.791          0.795        0.626          0.587        0.743        0.814          0.811        0.773          0.779
+                      LogReg_L1               0.642        0.725          0.890        0.714          0.856        0.660        0.807          0.922        0.880          0.905
+                      LogReg_L2_C0.003        0.696        0.803          0.838        0.683          0.702        0.777        0.818          0.831        0.795          0.802
+                      LogReg_L2_C0.01         0.653        0.800          0.836        0.634          0.666        0.765        0.815          0.823        0.794          0.795
+                      MLP                     0.405        0.731          0.615        0.684          0.220        0.556        0.789          0.718        0.799          0.621
+                      RBF_SVM_PCA50           0.174        0.864          0.658        0.793          0.536        0.113        0.877          0.785        0.875          0.718
+                      RandomForest            0.420        0.632          0.712        0.376          0.686        0.727        0.788          0.816        0.709          0.850
+                      kNN_PCA50               0.423        0.221          0.011        0.432          0.011        0.493        0.616          0.011        0.653          0.011
+G2_Orthologue_HVG2000 GradientBoosting        0.669        0.831          0.903        0.556          0.790        0.682        0.946          0.942        0.879          0.930
+                      LinearSVM               0.473        0.746          0.667        0.398          0.417        0.687        0.823          0.804        0.726          0.676
+                      LogReg_L1               0.708        0.712          0.853        0.711          0.802        0.711        0.797          0.914        0.875          0.908
+                      LogReg_L2_C0.003        0.714        0.766          0.805        0.638          0.677        0.763        0.823          0.833        0.782          0.778
+                      LogReg_L2_C0.01         0.582        0.720          0.763        0.404          0.466        0.728        0.805          0.818        0.714          0.724
+                      MLP                     0.504        0.673          0.538        0.429          0.442        0.711        0.761          0.644        0.685          0.660
+                      RBF_SVM_PCA50           0.810        0.844          0.590        0.775          0.416        0.670        0.828          0.750        0.822          0.634
+                      RandomForest            0.682        0.736          0.787        0.610          0.769        0.860        0.830          0.860        0.816          0.869
+                      kNN_PCA50               0.594        0.108          0.011        0.069          0.011        0.657        0.469          0.011        0.509          0.011
+G3_Original_HVG2000   GradientBoosting        0.607        0.800          0.904        0.686          0.840        0.734        0.895          0.940        0.887          0.933
+                      LinearSVM               0.271        0.558          0.666        0.498          0.573        0.533        0.790          0.813        0.728          0.724
+                      LogReg_L1               0.693        0.730          0.902        0.717          0.816        0.740        0.812          0.934        0.906          0.940
+                      LogReg_L2_C0.003        0.371        0.713          0.874        0.656          0.722        0.555        0.852          0.887        0.824          0.817
+                      LogReg_L2_C0.01         0.284        0.657          0.798        0.523          0.602        0.440        0.814          0.851        0.743          0.746
+                      MLP                     0.175        0.602          0.589        0.405          0.461        0.360        0.809          0.771        0.687          0.689
+                      RBF_SVM_PCA50           0.540        0.807          0.616        0.726          0.419        0.794        0.894          0.797        0.878          0.786
+                      RandomForest            0.680        0.740          0.852        0.643          0.790        0.905        0.851          0.940        0.855          0.924
+                      kNN_PCA50               0.452        0.448          0.049        0.508          0.087        0.730        0.703          0.011        0.733          0.035
+
+========== ROC_AUC | labels = highconf ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.989        0.991          0.998        0.983          0.996        0.970        0.995          0.992        0.989          0.995
+                      LinearSVM               0.975        0.973          0.983        0.947          0.974        0.969        0.986          0.983        0.979          0.978
+                      LogReg_L1               0.979        0.986          0.997        0.990          0.995        0.977        0.985          0.996        0.986          0.997
+                      LogReg_L2_C0.003        0.977        0.988          0.993        0.978          0.983        0.976        0.980          0.983        0.979          0.980
+                      LogReg_L2_C0.01         0.974        0.985          0.991        0.972          0.976        0.974        0.980          0.982        0.977          0.979
+                      MLP                     0.933        0.985          0.975        0.972          0.926        0.935        0.976          0.960        0.967          0.928
+                      RBF_SVM_PCA50           0.938        0.997          0.985        0.987          0.979        0.888        0.996          0.967        0.995          0.952
+                      RandomForest            0.971        0.978          0.991        0.958          0.989        0.978        0.966          0.986        0.966          0.983
+                      kNN_PCA50               0.918        0.669          0.499        0.838          0.494        0.957        0.887          0.500        0.851          0.494
+G2_Orthologue_HVG2000 GradientBoosting        0.986        0.995          0.999        0.974          0.996        0.977        0.983          0.993        0.989          0.985
+                      LinearSVM               0.966        0.980          0.982        0.959          0.963        0.969        0.976          0.975        0.979          0.974
+                      LogReg_L1               0.988        0.987          0.996        0.991          0.996        0.987        0.988          0.996        0.985          0.996
+                      LogReg_L2_C0.003        0.978        0.991          0.994        0.981          0.980        0.980        0.977          0.980        0.978          0.982
+                      LogReg_L2_C0.01         0.971        0.987          0.991        0.967          0.966        0.976        0.975          0.978        0.972          0.976
+                      MLP                     0.956        0.985          0.969        0.966          0.943        0.971        0.968          0.961        0.949          0.933
+                      RBF_SVM_PCA50           0.945        0.995          0.988        0.989          0.951        0.934        0.991          0.971        0.986          0.953
+                      RandomForest            0.991        0.989          0.996        0.977          0.996        0.982        0.987          0.989        0.980          0.984
+                      kNN_PCA50               0.962        0.684          0.499        0.641          0.459        0.961        0.825          0.500        0.835          0.494
+G3_Original_HVG2000   GradientBoosting        0.991        0.995          0.998        0.986          0.995        0.992        0.997          0.998        0.995          0.996
+                      LinearSVM               0.936        0.975          0.988        0.965          0.979        0.948        0.986          0.988        0.973          0.980
+                      LogReg_L1               0.987        0.988          0.998        0.990          0.996        0.992        0.995          0.999        0.997          0.999
+                      LogReg_L2_C0.003        0.951        0.989          0.994        0.983          0.985        0.972        0.990          0.994        0.987          0.991
+                      LogReg_L2_C0.01         0.934        0.984          0.991        0.970          0.972        0.962        0.988          0.992        0.980          0.985
+                      MLP                     0.928        0.976          0.977        0.958          0.943        0.952        0.977          0.982        0.981          0.977
+                      RBF_SVM_PCA50           0.971        0.995          0.976        0.987          0.977        0.971        0.986          0.976        0.987          0.973
+                      RandomForest            0.993        0.992          0.997        0.985          0.994        0.998        0.986          0.998        0.987          0.997
+                      kNN_PCA50               0.953        0.942          0.519        0.925          0.535        0.975        0.944          0.500        0.908          0.510
+
+========== recall | labels = highconf ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.423        0.423          0.654        0.385          0.654        0.634        0.659          0.805        0.634          0.829
+                      LinearSVM               0.385        0.577          0.462        0.462          0.538        0.488        0.683          0.707        0.683          0.707
+                      LogReg_L1               0.038        0.423          0.923        0.462          0.923        0.366        0.756          0.927        0.756          0.854
+                      LogReg_L2_C0.003        0.231        0.385          0.538        0.500          0.615        0.439        0.610          0.707        0.659          0.732
+                      LogReg_L2_C0.01         0.269        0.423          0.615        0.577          0.615        0.439        0.634          0.707        0.683          0.732
+                      MLP                     0.269        0.462          0.077        0.577          0.154        0.293        0.707          0.317        0.634          0.317
+                      RBF_SVM_PCA50           0.000        0.423          0.115        0.308          0.154        0.000        0.659          0.244        0.610          0.317
+                      RandomForest            0.308        0.000          0.000        0.000          0.000        0.537        0.000          0.000        0.000          0.000
+                      kNN_PCA50               0.577        0.000          0.000        0.000          0.000        0.366        0.073          0.000        0.049          0.000
+G2_Orthologue_HVG2000 GradientBoosting        0.692        0.577          0.654        0.346          0.692        0.756        0.683          0.829        0.561          0.780
+                      LinearSVM               0.269        0.423          0.538        0.231          0.538        0.512        0.683          0.732        0.610          0.634
+                      LogReg_L1               0.346        0.423          0.885        0.538          0.846        0.610        0.707          0.951        0.756          0.829
+                      LogReg_L2_C0.003        0.269        0.346          0.654        0.500          0.692        0.512        0.585          0.707        0.585          0.732
+                      LogReg_L2_C0.01         0.231        0.462          0.615        0.385          0.692        0.488        0.585          0.707        0.610          0.707
+                      MLP                     0.385        0.192          0.192        0.269          0.346        0.561        0.415          0.366        0.415          0.439
+                      RBF_SVM_PCA50           0.308        0.308          0.077        0.115          0.192        0.171        0.585          0.220        0.488          0.171
+                      RandomForest            0.654        0.000          0.000        0.000          0.000        0.805        0.000          0.220        0.000          0.122
+                      kNN_PCA50               0.615        0.000          0.000        0.000          0.000        0.561        0.146          0.000        0.171          0.000
+G3_Original_HVG2000   GradientBoosting        0.808        0.423          0.615        0.346          0.615        0.878        0.707          0.780        0.659          0.756
+                      LinearSVM               0.462        0.308          0.423        0.385          0.615        0.561        0.610          0.683        0.585          0.634
+                      LogReg_L1               0.846        0.654          0.846        0.615          0.885        0.854        0.829          0.902        0.854          0.902
+                      LogReg_L2_C0.003        0.385        0.308          0.538        0.538          0.731        0.512        0.585          0.707        0.585          0.707
+                      LogReg_L2_C0.01         0.462        0.346          0.615        0.500          0.692        0.488        0.610          0.732        0.634          0.659
+                      MLP                     0.462        0.308          0.385        0.385          0.577        0.512        0.537          0.561        0.463          0.561
+                      RBF_SVM_PCA50           0.115        0.385          0.192        0.346          0.269        0.512        0.683          0.463        0.659          0.585
+                      RandomForest            0.808        0.000          0.077        0.000          0.077        0.902        0.000          0.293        0.000          0.317
+                      kNN_PCA50               0.962        0.154          0.000        0.115          0.038        0.927        0.439          0.000        0.463          0.024
+
+========== precision | labels = highconf ==========
+test                                   GSE334868_P1                                                         GSE334868_P3                                                        
+eval                                   stage1_model stage2_model stage2db_model stage3_model stage3db_model stage1_model stage2_model stage2db_model stage3_model stage3db_model
+gene_set              model                                                                                                                                                     
+G1_Orthologue_all     GradientBoosting        0.846        1.000          0.850        1.000          0.850        0.667        1.000          1.000        1.000          0.971
+                      LinearSVM               0.769        0.882          0.923        0.750          0.538        1.000        0.903          0.935        0.903          0.906
+                      LogReg_L1               1.000        0.846          0.649        0.857          0.545        0.789        0.738          0.655        0.939          0.745
+                      LogReg_L2_C0.003        1.000        1.000          1.000        0.867          0.667        1.000        1.000          1.000        1.000          0.909
+                      LogReg_L2_C0.01         1.000        1.000          0.889        0.652          0.615        1.000        1.000          0.967        0.933          0.909
+                      MLP                     0.636        0.857          1.000        0.600          0.571        1.000        1.000          1.000        0.929          1.000
+                      RBF_SVM_PCA50           0.000        1.000          1.000        1.000          0.800        0.000        1.000          1.000        1.000          1.000
+                      RandomForest            0.533        0.000          0.000        0.000          0.000        0.815        0.000          0.000        0.000          0.000
+                      kNN_PCA50               0.455        0.000          0.000        0.000          0.000        0.750        1.000          0.000        1.000          0.000
+G2_Orthologue_HVG2000 GradientBoosting        0.621        1.000          0.850        0.750          0.621        0.500        1.000          0.971        1.000          0.970
+                      LinearSVM               0.700        1.000          0.737        0.273          0.259        0.875        0.875          0.909        0.676          0.553
+                      LogReg_L1               1.000        0.846          0.622        0.737          0.550        0.893        0.690          0.639        0.886          0.791
+                      LogReg_L2_C0.003        1.000        1.000          0.850        0.765          0.500        1.000        0.960          0.879        0.960          0.789
+                      LogReg_L2_C0.01         0.857        0.923          0.842        0.357          0.333        0.870        0.923          0.879        0.735          0.592
+                      MLP                     0.769        1.000          0.833        0.583          0.643        0.852        1.000          0.882        0.895          1.000
+                      RBF_SVM_PCA50           1.000        1.000          0.667        1.000          0.833        1.000        1.000          1.000        1.000          1.000
+                      RandomForest            0.548        0.000          0.000        0.000          0.000        0.688        0.000          1.000        0.000          1.000
+                      kNN_PCA50               0.485        0.000          0.000        0.000          0.000        0.885        0.857          0.000        1.000          0.000
+G3_Original_HVG2000   GradientBoosting        0.333        1.000          1.000        1.000          0.842        0.350        0.935          0.914        0.964          0.969
+                      LinearSVM               0.267        0.727          0.688        0.588          0.390        0.479        0.893          0.875        0.889          0.684
+                      LogReg_L1               0.373        0.708          0.489        0.667          0.442        0.389        0.756          0.561        0.854          0.740
+                      LogReg_L2_C0.003        0.400        0.889          0.933        0.824          0.543        0.677        1.000          0.906        1.000          0.674
+                      LogReg_L2_C0.01         0.343        0.818          0.800        0.542          0.383        0.556        0.926          0.857        0.867          0.643
+                      MLP                     0.218        0.889          0.769        0.556          0.517        0.412        0.880          0.920        0.864          0.821
+                      RBF_SVM_PCA50           1.000        0.909          1.000        0.900          0.583        1.000        1.000          1.000        0.964          0.960
+                      RandomForest            0.438        0.000          1.000        0.000          1.000        0.552        0.000          1.000        0.000          1.000
+                      kNN_PCA50               0.036        0.800          0.000        0.750          1.000        0.084        1.000          0.000        1.000          1.000
+
+% called ABC per sorted population, GSE307415 P3 (primary model, G1):
+            stage1_model  stage2_model  ...  stage3_model  stage3db_model
+population                              ...                              
+ABC                 43.7          47.5  ...          73.6            74.6
+FoB                  0.2           0.4  ...           3.3             3.6
+GCB                  3.3           3.8  ...           7.7             8.2
+PB                   0.0           0.0  ...           0.0             0.0
+
+[4 rows x 5 columns]
+##################  DONE  04_stage3_GSE307415.py  in 144.1 min  ##################
+
+
+##################  START 05_stage4_human.py  (22:34)  ##################
+Human B cells: 124,221 | ABC (atypical memory) 7,731 (0.062) | high-conf ABC 4,620 | donors 96
+  LogReg_L2_C0.01    stage1_model  PR-AUC 0.217 | ROC-AUC 0.741 | prec 0.52 rec 0.07 | donor r(pred,annot) 0.55 | age rho annot -0.09 (p=3.9e-01) pred 0.16 (p=1.2e-01) (74 s)
+  LogReg_L2_C0.01    stage3_model  PR-AUC 0.247 | ROC-AUC 0.760 | prec 0.20 rec 0.46 | donor r(pred,annot) 0.55 | age rho annot -0.09 (p=3.9e-01) pred 0.02 (p=8.6e-01) (70 s)
+  LogReg_L2_C0.01    stage3db_model PR-AUC 0.251 | ROC-AUC 0.762 | prec 0.21 rec 0.43 | donor r(pred,annot) 0.58 | age rho annot -0.09 (p=3.9e-01) pred 0.02 (p=8.4e-01) (66 s)
+  LogReg_L2_C0.003   stage1_model  PR-AUC 0.237 | ROC-AUC 0.752 | prec 0.60 rec 0.06 | donor r(pred,annot) 0.57 | age rho annot -0.09 (p=3.9e-01) pred 0.17 (p=1.0e-01) (66 s)
+  LogReg_L2_C0.003   stage3_model  PR-AUC 0.269 | ROC-AUC 0.773 | prec 0.22 rec 0.45 | donor r(pred,annot) 0.58 | age rho annot -0.09 (p=3.9e-01) pred 0.04 (p=7.1e-01) (83 s)
+  LogReg_L2_C0.003   stage3db_model PR-AUC 0.270 | ROC-AUC 0.774 | prec 0.24 rec 0.42 | donor r(pred,annot) 0.59 | age rho annot -0.09 (p=3.9e-01) pred 0.05 (p=6.1e-01) (81 s)
+  LogReg_L1          stage1_model  PR-AUC 0.360 | ROC-AUC 0.806 | prec 0.91 rec 0.01 | donor r(pred,annot) 0.51 | age rho annot -0.09 (p=3.9e-01) pred -0.02 (p=8.6e-01) (69 s)
+  LogReg_L1          stage3_model  PR-AUC 0.368 | ROC-AUC 0.824 | prec 0.62 rec 0.21 | donor r(pred,annot) 0.69 | age rho annot -0.09 (p=3.9e-01) pred -0.04 (p=7.1e-01) (68 s)
+  LogReg_L1          stage3db_model PR-AUC 0.369 | ROC-AUC 0.822 | prec 0.53 rec 0.28 | donor r(pred,annot) 0.76 | age rho annot -0.09 (p=3.9e-01) pred -0.05 (p=6.6e-01) (68 s)
+  LinearSVM          stage1_model  PR-AUC 0.178 | ROC-AUC 0.712 | prec 0.31 rec 0.12 | donor r(pred,annot) 0.56 | age rho annot -0.09 (p=3.9e-01) pred 0.11 (p=2.9e-01) (96 s)
+  LinearSVM          stage3_model  PR-AUC 0.258 | ROC-AUC 0.757 | prec 0.29 rec 0.31 | donor r(pred,annot) 0.67 | age rho annot -0.09 (p=3.9e-01) pred 0.01 (p=8.9e-01) (99 s)
+  LinearSVM          stage3db_model PR-AUC 0.228 | ROC-AUC 0.746 | prec 0.19 rec 0.43 | donor r(pred,annot) 0.59 | age rho annot -0.09 (p=3.9e-01) pred -0.01 (p=9.3e-01) (98 s)
+  RBF_SVM_PCA50      stage1_model  PR-AUC 0.363 | ROC-AUC 0.794 | prec 0.37 rec 0.38 | donor r(pred,annot) 0.67 | age rho annot -0.09 (p=3.9e-01) pred 0.25 (p=1.4e-02) (83 s)
+  RBF_SVM_PCA50      stage3_model  PR-AUC 0.396 | ROC-AUC 0.828 | prec 0.29 rec 0.54 | donor r(pred,annot) 0.77 | age rho annot -0.09 (p=3.9e-01) pred 0.06 (p=5.4e-01) (101 s)
+  RBF_SVM_PCA50      stage3db_model PR-AUC 0.313 | ROC-AUC 0.784 | prec 0.57 rec 0.17 | donor r(pred,annot) 0.57 | age rho annot -0.09 (p=3.9e-01) pred 0.10 (p=3.4e-01) (131 s)
+  kNN_PCA50          stage1_model  PR-AUC 0.268 | ROC-AUC 0.771 | prec 0.20 rec 0.55 | donor r(pred,annot) 0.63 | age rho annot -0.09 (p=3.9e-01) pred 0.07 (p=5.1e-01) (53 s)
+  kNN_PCA50          stage3_model  PR-AUC 0.283 | ROC-AUC 0.763 | prec 0.24 rec 0.48 | donor r(pred,annot) 0.51 | age rho annot -0.09 (p=3.9e-01) pred 0.09 (p=3.7e-01) (53 s)
+  kNN_PCA50          stage3db_model PR-AUC 0.125 | ROC-AUC 0.634 | prec 0.30 rec 0.08 | donor r(pred,annot) 0.27 | age rho annot -0.09 (p=3.9e-01) pred 0.07 (p=4.9e-01) (52 s)
+  RandomForest       stage1_model  PR-AUC 0.294 | ROC-AUC 0.760 | prec 0.87 rec 0.02 | donor r(pred,annot) 0.20 | age rho annot -0.09 (p=3.9e-01) pred 0.18 (p=7.8e-02) (45 s)
+  RandomForest       stage3_model  PR-AUC 0.317 | ROC-AUC 0.814 | prec 0.55 rec 0.00 | donor r(pred,annot) 0.03 | age rho annot -0.09 (p=3.9e-01) pred 0.07 (p=5.1e-01) (44 s)
+  RandomForest       stage3db_model PR-AUC 0.336 | ROC-AUC 0.822 | prec 0.75 rec 0.05 | donor r(pred,annot) 0.40 | age rho annot -0.09 (p=3.9e-01) pred 0.12 (p=2.6e-01) (44 s)
+  GradientBoosting   stage1_model  PR-AUC 0.260 | ROC-AUC 0.756 | prec 0.73 rec 0.04 | donor r(pred,annot) 0.35 | age rho annot -0.09 (p=3.9e-01) pred 0.15 (p=1.4e-01) (58 s)
+  GradientBoosting   stage3_model  PR-AUC 0.289 | ROC-AUC 0.760 | prec 0.48 rec 0.21 | donor r(pred,annot) 0.62 | age rho annot -0.09 (p=3.9e-01) pred 0.19 (p=6.4e-02) (65 s)
+  GradientBoosting   stage3db_model PR-AUC 0.313 | ROC-AUC 0.774 | prec 0.60 rec 0.16 | donor r(pred,annot) 0.64 | age rho annot -0.09 (p=3.9e-01) pred 0.03 (p=7.9e-01) (66 s)
+  MLP                stage1_model  PR-AUC 0.179 | ROC-AUC 0.698 | prec 0.27 rec 0.17 | donor r(pred,annot) 0.41 | age rho annot -0.09 (p=3.9e-01) pred 0.15 (p=1.5e-01) (79 s)
+  MLP                stage3_model  PR-AUC 0.244 | ROC-AUC 0.748 | prec 0.19 rec 0.46 | donor r(pred,annot) 0.49 | age rho annot -0.09 (p=3.9e-01) pred 0.08 (p=4.6e-01) (78 s)
+  MLP                stage3db_model PR-AUC 0.204 | ROC-AUC 0.720 | prec 0.19 rec 0.38 | donor r(pred,annot) 0.46 | age rho annot -0.09 (p=3.9e-01) pred 0.03 (p=7.5e-01) (78 s)
+  LogReg_L2_C0.01    stage1_model  PR-AUC 0.162 | ROC-AUC 0.693 | prec 0.38 rec 0.05 | donor r(pred,annot) 0.44 | age rho annot -0.09 (p=3.9e-01) pred 0.10 (p=3.5e-01) (46 s)
+  LogReg_L2_C0.01    stage3_model  PR-AUC 0.189 | ROC-AUC 0.739 | prec 0.21 rec 0.34 | donor r(pred,annot) 0.47 | age rho annot -0.09 (p=3.9e-01) pred -0.02 (p=8.4e-01) (45 s)
+  LogReg_L2_C0.01    stage3db_model PR-AUC 0.189 | ROC-AUC 0.739 | prec 0.20 rec 0.34 | donor r(pred,annot) 0.47 | age rho annot -0.09 (p=3.9e-01) pred -0.03 (p=8.0e-01) (45 s)
+  LogReg_L2_C0.003   stage1_model  PR-AUC 0.188 | ROC-AUC 0.714 | prec 0.49 rec 0.04 | donor r(pred,annot) 0.35 | age rho annot -0.09 (p=3.9e-01) pred -0.01 (p=9.3e-01) (46 s)
+  LogReg_L2_C0.003   stage3_model  PR-AUC 0.223 | ROC-AUC 0.763 | prec 0.26 rec 0.32 | donor r(pred,annot) 0.55 | age rho annot -0.09 (p=3.9e-01) pred -0.00 (p=9.8e-01) (46 s)
+  LogReg_L2_C0.003   stage3db_model PR-AUC 0.212 | ROC-AUC 0.758 | prec 0.24 rec 0.33 | donor r(pred,annot) 0.55 | age rho annot -0.09 (p=3.9e-01) pred -0.01 (p=9.1e-01) (46 s)
+  LogReg_L1          stage1_model  PR-AUC 0.340 | ROC-AUC 0.796 | prec 0.90 rec 0.02 | donor r(pred,annot) 0.56 | age rho annot -0.09 (p=3.9e-01) pred -0.01 (p=9.5e-01) (46 s)
+  LogReg_L1          stage3_model  PR-AUC 0.332 | ROC-AUC 0.811 | prec 0.60 rec 0.17 | donor r(pred,annot) 0.68 | age rho annot -0.09 (p=3.9e-01) pred 0.07 (p=4.9e-01) (45 s)
+  LogReg_L1          stage3db_model PR-AUC 0.368 | ROC-AUC 0.823 | prec 0.63 rec 0.19 | donor r(pred,annot) 0.74 | age rho annot -0.09 (p=3.9e-01) pred 0.04 (p=6.9e-01) (45 s)
+  LinearSVM          stage1_model  PR-AUC 0.138 | ROC-AUC 0.670 | prec 0.28 rec 0.06 | donor r(pred,annot) 0.37 | age rho annot -0.09 (p=3.9e-01) pred 0.13 (p=2.0e-01) (52 s)
+  LinearSVM          stage3_model  PR-AUC 0.205 | ROC-AUC 0.742 | prec 0.28 rec 0.22 | donor r(pred,annot) 0.56 | age rho annot -0.09 (p=3.9e-01) pred -0.02 (p=8.7e-01) (53 s)
+  LinearSVM          stage3db_model PR-AUC 0.193 | ROC-AUC 0.736 | prec 0.22 rec 0.30 | donor r(pred,annot) 0.49 | age rho annot -0.09 (p=3.9e-01) pred -0.04 (p=7.3e-01) (55 s)
+  RBF_SVM_PCA50      stage1_model  PR-AUC 0.280 | ROC-AUC 0.768 | prec 0.62 rec 0.10 | donor r(pred,annot) 0.66 | age rho annot -0.09 (p=3.9e-01) pred 0.11 (p=2.7e-01) (67 s)
+  RBF_SVM_PCA50      stage3_model  PR-AUC 0.291 | ROC-AUC 0.792 | prec 0.48 rec 0.17 | donor r(pred,annot) 0.54 | age rho annot -0.09 (p=3.9e-01) pred 0.01 (p=9.0e-01) (85 s)
+  RBF_SVM_PCA50      stage3db_model PR-AUC 0.270 | ROC-AUC 0.789 | prec 0.29 rec 0.37 | donor r(pred,annot) 0.53 | age rho annot -0.09 (p=3.9e-01) pred 0.02 (p=8.8e-01) (100 s)
+  kNN_PCA50          stage1_model  PR-AUC 0.197 | ROC-AUC 0.726 | prec 0.31 rec 0.21 | donor r(pred,annot) 0.44 | age rho annot -0.09 (p=3.9e-01) pred 0.07 (p=4.9e-01) (31 s)
+  kNN_PCA50          stage3_model  PR-AUC 0.261 | ROC-AUC 0.766 | prec 0.38 rec 0.24 | donor r(pred,annot) 0.62 | age rho annot -0.09 (p=3.9e-01) pred 0.03 (p=8.0e-01) (32 s)
+  kNN_PCA50          stage3db_model PR-AUC 0.163 | ROC-AUC 0.737 | prec 0.21 rec 0.33 | donor r(pred,annot) 0.47 | age rho annot -0.09 (p=3.9e-01) pred 0.01 (p=9.3e-01) (34 s)
+  RandomForest       stage1_model  PR-AUC 0.279 | ROC-AUC 0.760 | prec 0.65 rec 0.08 | donor r(pred,annot) 0.53 | age rho annot -0.09 (p=3.9e-01) pred 0.09 (p=3.7e-01) (36 s)
+  RandomForest       stage3_model  PR-AUC 0.307 | ROC-AUC 0.809 | prec 0.71 rec 0.04 | donor r(pred,annot) 0.40 | age rho annot -0.09 (p=3.9e-01) pred 0.08 (p=4.1e-01) (37 s)
+  RandomForest       stage3db_model PR-AUC 0.288 | ROC-AUC 0.809 | prec 0.51 rec 0.10 | donor r(pred,annot) 0.52 | age rho annot -0.09 (p=3.9e-01) pred 0.04 (p=6.6e-01) (44 s)
+  GradientBoosting   stage1_model  PR-AUC 0.228 | ROC-AUC 0.746 | prec 0.53 rec 0.06 | donor r(pred,annot) 0.59 | age rho annot -0.09 (p=3.9e-01) pred 0.12 (p=2.3e-01) (43 s)
+  GradientBoosting   stage3_model  PR-AUC 0.259 | ROC-AUC 0.753 | prec 0.51 rec 0.14 | donor r(pred,annot) 0.57 | age rho annot -0.09 (p=3.9e-01) pred 0.13 (p=1.9e-01) (43 s)
+  GradientBoosting   stage3db_model PR-AUC 0.300 | ROC-AUC 0.768 | prec 0.62 rec 0.13 | donor r(pred,annot) 0.60 | age rho annot -0.09 (p=3.9e-01) pred 0.07 (p=5.1e-01) (45 s)
+  MLP                stage1_model  PR-AUC 0.135 | ROC-AUC 0.658 | prec 0.28 rec 0.07 | donor r(pred,annot) 0.35 | age rho annot -0.09 (p=3.9e-01) pred 0.11 (p=3.0e-01) (45 s)
+  MLP                stage3_model  PR-AUC 0.168 | ROC-AUC 0.723 | prec 0.19 rec 0.34 | donor r(pred,annot) 0.49 | age rho annot -0.09 (p=3.9e-01) pred -0.01 (p=9.1e-01) (44 s)
+  MLP                stage3db_model PR-AUC 0.189 | ROC-AUC 0.736 | prec 0.21 rec 0.32 | donor r(pred,annot) 0.49 | age rho annot -0.09 (p=3.9e-01) pred -0.08 (p=4.3e-01) (45 s)
+
+========== PR_AUC (human; prevalence annotation 0.062) ==========
+labels                                   annotation                                 highconf                            
+eval                                   stage1_model stage3_model stage3db_model stage1_model stage3_model stage3db_model
+gene_set              model                                                                                             
+G1_Orthologue_all     GradientBoosting        0.260        0.289          0.313        0.262        0.293          0.324
+                      LinearSVM               0.178        0.258          0.228        0.150        0.253          0.211
+                      LogReg_L1               0.360        0.368          0.369        0.380        0.377          0.379
+                      LogReg_L2_C0.003        0.237        0.269          0.270        0.217        0.258          0.260
+                      LogReg_L2_C0.01         0.217        0.247          0.251        0.193        0.232          0.237
+                      MLP                     0.179        0.244          0.204        0.148        0.231          0.184
+                      RBF_SVM_PCA50           0.363        0.396          0.313        0.381        0.428          0.319
+                      RandomForest            0.294        0.317          0.336        0.311        0.317          0.351
+                      kNN_PCA50               0.268        0.283          0.125        0.258        0.273          0.117
+G2_Orthologue_HVG2000 GradientBoosting        0.228        0.259          0.300        0.227        0.256          0.315
+                      LinearSVM               0.138        0.205          0.193        0.111        0.185          0.167
+                      LogReg_L1               0.340        0.332          0.368        0.359        0.339          0.382
+                      LogReg_L2_C0.003        0.188        0.223          0.212        0.167        0.200          0.188
+                      LogReg_L2_C0.01         0.162        0.189          0.189        0.138        0.161          0.160
+                      MLP                     0.135        0.168          0.189        0.107        0.139          0.162
+                      RBF_SVM_PCA50           0.280        0.291          0.270        0.274        0.291          0.257
+                      RandomForest            0.279        0.307          0.288        0.296        0.308          0.289
+                      kNN_PCA50               0.197        0.261          0.163        0.168        0.254          0.142
+
+========== ROC_AUC (human; prevalence annotation 0.062) ==========
+labels                                   annotation                                 highconf                            
+eval                                   stage1_model stage3_model stage3db_model stage1_model stage3_model stage3db_model
+gene_set              model                                                                                             
+G1_Orthologue_all     GradientBoosting        0.756        0.760          0.774        0.806        0.801          0.822
+                      LinearSVM               0.712        0.757          0.746        0.734        0.793          0.778
+                      LogReg_L1               0.806        0.824          0.822        0.851        0.861          0.859
+                      LogReg_L2_C0.003        0.752        0.773          0.774        0.773        0.804          0.806
+                      LogReg_L2_C0.01         0.741        0.760          0.762        0.761        0.791          0.794
+                      MLP                     0.698        0.748          0.720        0.704        0.773          0.746
+                      RBF_SVM_PCA50           0.794        0.828          0.784        0.831        0.868          0.814
+                      RandomForest            0.760        0.814          0.822        0.810        0.854          0.867
+                      kNN_PCA50               0.771        0.763          0.634        0.802        0.793          0.690
+G2_Orthologue_HVG2000 GradientBoosting        0.746        0.753          0.768        0.801        0.800          0.825
+                      LinearSVM               0.670        0.742          0.736        0.695        0.778          0.768
+                      LogReg_L1               0.796        0.811          0.823        0.843        0.852          0.863
+                      LogReg_L2_C0.003        0.714        0.763          0.758        0.742        0.796          0.792
+                      LogReg_L2_C0.01         0.693        0.739          0.739        0.719        0.770          0.770
+                      MLP                     0.658        0.723          0.736        0.680        0.753          0.763
+                      RBF_SVM_PCA50           0.768        0.792          0.789        0.804        0.827          0.820
+                      RandomForest            0.760        0.809          0.809        0.819        0.854          0.856
+                      kNN_PCA50               0.726        0.766          0.737        0.747        0.801          0.781
+
+========== precision (human; prevalence annotation 0.062) ==========
+labels                                   annotation                                 highconf                            
+eval                                   stage1_model stage3_model stage3db_model stage1_model stage3_model stage3db_model
+gene_set              model                                                                                             
+G1_Orthologue_all     GradientBoosting        0.729        0.484          0.596        0.704        0.429          0.553
+                      LinearSVM               0.315        0.287          0.189        0.260        0.230          0.139
+                      LogReg_L1               0.913        0.616          0.527        0.902        0.568          0.470
+                      LogReg_L2_C0.003        0.598        0.222          0.242        0.554        0.165          0.183
+                      LogReg_L2_C0.01         0.519        0.201          0.214        0.469        0.147          0.159
+                      MLP                     0.267        0.187          0.186        0.208        0.133          0.135
+                      RBF_SVM_PCA50           0.372        0.286          0.572        0.307        0.221          0.527
+                      RandomForest            0.872        0.545          0.755        0.862        0.545          0.746
+                      kNN_PCA50               0.195        0.238          0.304        0.140        0.175          0.287
+G2_Orthologue_HVG2000 GradientBoosting        0.531        0.513          0.622        0.494        0.464          0.584
+                      LinearSVM               0.280        0.277          0.221        0.235        0.226          0.169
+                      LogReg_L1               0.897        0.597          0.632        0.888        0.553          0.590
+                      LogReg_L2_C0.003        0.494        0.257          0.243        0.454        0.202          0.189
+                      LogReg_L2_C0.01         0.384        0.205          0.204        0.340        0.156          0.154
+                      MLP                     0.276        0.188          0.213        0.228        0.140          0.163
+                      RBF_SVM_PCA50           0.622        0.480          0.290        0.579        0.435          0.229
+                      RandomForest            0.652        0.706          0.510        0.627        0.686          0.481
+                      kNN_PCA50               0.307        0.383          0.212        0.243        0.323          0.170
+
+========== recall (human; prevalence annotation 0.062) ==========
+labels                                   annotation                                 highconf                            
+eval                                   stage1_model stage3_model stage3db_model stage1_model stage3_model stage3db_model
+gene_set              model                                                                                             
+G1_Orthologue_all     GradientBoosting        0.039        0.209          0.161        0.058        0.281          0.226
+                      LinearSVM               0.116        0.307          0.427        0.148        0.381          0.493
+                      LogReg_L1               0.011        0.209          0.281        0.016        0.287          0.374
+                      LogReg_L2_C0.003        0.061        0.450          0.417        0.086        0.523          0.492
+                      LogReg_L2_C0.01         0.068        0.456          0.433        0.094        0.526          0.504
+                      MLP                     0.169        0.461          0.384        0.204        0.513          0.440
+                      RBF_SVM_PCA50           0.382        0.539          0.171        0.476        0.642          0.239
+                      RandomForest            0.020        0.001          0.046        0.031        0.001          0.074
+                      kNN_PCA50               0.548        0.484          0.081        0.614        0.552          0.124
+G2_Orthologue_HVG2000 GradientBoosting        0.059        0.135          0.125        0.085        0.186          0.178
+                      LinearSVM               0.063        0.225          0.302        0.084        0.287          0.363
+                      LogReg_L1               0.021        0.171          0.191        0.033        0.240          0.267
+                      LogReg_L2_C0.003        0.042        0.323          0.331        0.060        0.395          0.402
+                      LogReg_L2_C0.01         0.051        0.344          0.337        0.070        0.411          0.400
+                      MLP                     0.069        0.336          0.322        0.090        0.394          0.386
+                      RBF_SVM_PCA50           0.102        0.171          0.369        0.142        0.239          0.450
+                      RandomForest            0.080        0.043          0.104        0.120        0.065          0.155
+                      kNN_PCA50               0.207        0.245          0.329        0.252        0.315          0.419
+
+% called ABC per annotated B subset (primary model):
+ version                stage1_model  stage3_model  stage3db_model
+subtype                                                          
+B Activated                     0.2          10.4             8.3
+B Atypical memory               6.1          45.0            41.7
+B CD5+ B cells                  0.3          14.7            12.5
+B IFN+ cells                    0.1          10.2             8.3
+B Naive                         0.0           4.9             3.9
+B Non-switched memory           0.2          14.0            11.7
+B Switched memory               1.2          27.9            23.8
+B Transitional                  0.0           4.0             3.2
+
+Done in 54.6 min
+##################  DONE  05_stage4_human.py  in 54.7 min  ##################
+
+##### All finished 2026-12-10 23:29 — total 3.7 h #####

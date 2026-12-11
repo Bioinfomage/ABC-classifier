@@ -1,0 +1,15 @@
+split,age,sex,cells,ABC
+TMS_test,1m,M,328,1
+TMS_test,3m,F,658,0
+TMS_test,3m,M,428,2
+TMS_test,18m,F,862,68
+TMS_test,21m,F,862,464
+TMS_test,24m,M,290,39
+TMS_test,30m,M,1176,230
+TMS_train,1m,M,347,5
+TMS_train,3m,F,524,3
+TMS_train,3m,M,240,11
+TMS_train,18m,F,992,271
+TMS_train,21m,F,2362,1843
+TMS_train,24m,M,290,114
+TMS_train,30m,M,1679,970
