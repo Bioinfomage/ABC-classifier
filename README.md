@@ -213,8 +213,12 @@ Code: MIT License (see [`LICENSE`](LICENSE)). Data remain under the terms of the
 
 ## Acknowledgements
 
+<<<<<<< HEAD
 This project was carried out for **CSCI 6505 Machine Learning** (Fall 2026), Faculty of Computer
 Science, Dalhousie University, taught by **Dr. Thomas Trappenberg**. It also supports one of the research
 focuses of the Laboratory for Cancer Biology, Metabolism and Immunotherapy (**Dr. Shashi Gujar**),
 Department of Pathology, Dalhousie University. Public data from the Tabula Muris Consortium, the Icahn
 School of Medicine at Mount Sinai (GSE334868), Osaka University (GSE307415) and the Sound Life cohort.
+=======
+This project was carried out for CSCI 6505 Machine Learning (Fall 2026), Faculty of Computer Science, Dalhousie University, taught by Dr. Thomas Trappenberg. It also supports one of the research focuses of the Laboratory for Cancer Biology, Metabolism and Immunotherapy (Dr. Shashi Gujar), Department of Pathology, Dalhousie University. Public data from the Tabula Muris Consortium, the Icahn School of Medicine at Mount Sinai (GSE334868), Osaka University (GSE307415) and the Sound Life cohort.
+>>>>>>> bac6ff239f70701c9acb396771ee86e183136127
