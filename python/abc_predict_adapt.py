@@ -23,6 +23,13 @@ Releases page and unzip it) and an .h5ad file of B cells.
    see what adaptation buys on your own data. With --add-to-pool, your adaptation cells are added to the
    training pool so they can be contributed back (see CONTRIBUTING.md).
 
+3) GENES  -  both commands also write the ABC gene signature of YOUR dataset (ABC vs other B cells; Wilcoxon,
+   FDR < 0.05, log2FC > 0.25, expressed in >= 10 % of ABCs, as in the paper) and compare it with the signatures
+   of every dataset in the training pool:  conserved = ABC-up in your data AND in all pool datasets;
+   shared = in your data and some pool datasets; unique = only in your data.  Files: abc_genes_<name>.csv and
+   abc_genes_summary.txt.  Without labels (predict), ABC vs non-ABC is taken from the predicted calls.
+   Use --no-genes to skip.
+
 Input .h5ad: cells x genes; gene symbols as var_names (mouse "Tbx21" or human "TBX21"); raw counts or
 log1p(CP10k). Restrict it to B cells first (the classifier was trained on B cells, not other immune cells).
 Requires: numpy, scipy, pandas, scikit-learn, joblib, anndata.
@@ -154,6 +161,74 @@ def load_model(release, name):
     return joblib.load(f)
 
 
+# ------------------------------------------------------------------ gene signatures
+FDR, MIN_LFC, MIN_PCT, MAX_PER_GROUP = 0.05, 0.25, 0.10, 3000
+
+
+def _bh(p):
+    p = np.asarray(p, float); n = len(p); o = np.argsort(p)
+    q = p[o] * n / np.arange(1, n + 1)
+    q = np.minimum.accumulate(q[::-1])[::-1]
+    out = np.empty(n); out[o] = np.minimum(q, 1); return out
+
+
+def abc_signature(X, y, genes, rng, chunk=1000):
+    """ABC vs non-ABC differential expression on log1p(CP10k) data (same rules as the paper's Stage 5)."""
+    from scipy.stats import mannwhitneyu
+    a, b = np.where(y == 1)[0], np.where(y == 0)[0]
+    if len(a) > MAX_PER_GROUP: a = np.sort(rng.choice(a, MAX_PER_GROUP, replace=False))
+    if len(b) > MAX_PER_GROUP: b = np.sort(rng.choice(b, MAX_PER_GROUP, replace=False))
+    Xa, Xb = X[a].tocsc(), X[b].tocsc()
+    rows = []
+    for i in range(0, X.shape[1], chunk):
+        A = Xa[:, i:i + chunk].toarray().astype(np.float64); B = Xb[:, i:i + chunk].toarray().astype(np.float64)
+        U1, p = mannwhitneyu(A, B, axis=0, alternative="two-sided", method="asymptotic")
+        rows.append(pd.DataFrame({"gene": genes[i:i + chunk],
+                                  "log2FC": np.log2(np.expm1(A).mean(0) + 1) - np.log2(np.expm1(B).mean(0) + 1),
+                                  "pct_ABC": (A > 0).mean(0), "pct_nonABC": (B > 0).mean(0),
+                                  "AUC": U1 / (len(a) * len(b)), "p": np.nan_to_num(p, nan=1.0)}))
+    d = pd.concat(rows, ignore_index=True)
+    d["padj"] = _bh(d.p.values)
+    d["up"] = (d.padj < FDR) & (d.log2FC > MIN_LFC) & (d.pct_ABC >= MIN_PCT)
+    d["down"] = (d.padj < FDR) & (d.log2FC < -MIN_LFC) & (d.pct_nonABC >= MIN_PCT)
+    return d.set_index("gene")
+
+
+def gene_report(X, y, species, release, out, name, how):
+    """Signature of the user's dataset + comparison with every training-pool dataset -> conserved / shared / unique."""
+    rng = np.random.default_rng(SEED)
+    genes = (release / ("genes_G1_human.txt" if species == "human" else "genes_G1_mouse.txt")).read_text().split()
+    if y.sum() < 10 or (y == 0).sum() < 10:
+        log("  genes: fewer than 10 ABC or non-ABC cells - signature skipped."); return
+    log(f"\n  ABC gene signature of '{name}' ({how}: {int(y.sum()):,} ABC vs {int((y == 0).sum()):,} other B cells) ...")
+    me = abc_signature(X, y, genes, rng)
+    man = json.loads((release / "manifest.json").read_text()); v = man["version"]
+    Xp = sp.load_npz(release / "pool" / f"abc_pool_{v}.npz").tocsr()
+    op = pd.read_csv(release / "pool" / f"abc_pool_{v}_obs.csv")
+    ref = {}
+    for d in op.dataset.unique():
+        idx = np.where(op.dataset.values == d)[0]
+        ref[d] = abc_signature(Xp[idx], op.label.values[idx].astype(int), genes, rng)
+    tab = me[["log2FC", "pct_ABC", "pct_nonABC", "AUC", "padj", "up", "down"]].copy()
+    for d, r in ref.items():
+        tab[f"up_{d}"] = r["up"].values; tab[f"log2FC_{d}"] = r["log2FC"].round(3).values
+    n_ref = tab[[f"up_{d}" for d in ref]].sum(axis=1)
+    tab["class"] = np.where(~tab.up, "", np.where(n_ref == len(ref), "conserved", np.where(n_ref > 0, "shared", "unique")))
+    tab = tab.sort_values(["up", "log2FC"], ascending=[False, False])
+    tab.round(4).to_csv(out / f"abc_genes_{name}.csv")
+    up = tab[tab.up]
+    lines = [f"ABC gene signature of {name} ({how}); compared with training-pool datasets: {', '.join(ref)}",
+             f"ABC-up genes: {len(up)} | conserved (all pool datasets): {(up['class'] == 'conserved').sum()} | "
+             f"shared (some): {(up['class'] == 'shared').sum()} | unique to {name}: {(up['class'] == 'unique').sum()}",
+             f"ABC-down genes: {int(tab.down.sum())}"]
+    for c in ("conserved", "shared", "unique"):
+        g = up[up["class"] == c].index[:40]
+        lines.append(f"\n{c.upper()} (top {len(g)} by log2FC): " + ", ".join(g))
+    (out / "abc_genes_summary.txt").write_text("\n".join(lines) + "\n")
+    log("  " + "\n  ".join(lines))
+    log(f"  wrote {out / f'abc_genes_{name}.csv'} and abc_genes_summary.txt")
+
+
 # ------------------------------------------------------------------ commands
 def cmd_predict(a):
     release, out = Path(a.release), Path(a.out)
@@ -185,6 +260,12 @@ def cmd_predict(a):
         f"({100 * res.ABC_call.mean():.1f} %)\n  wrote {out / 'abc_predictions.csv'}")
     log("  Note: the 0.5 threshold may not suit new data. If you can label some cells, run `adapt`, or pick the "
         "threshold on labelled cells. Rank-based use (top-scoring cells) transfers more reliably.")
+    if not a.no_genes:
+        if a.label_col:
+            gene_report(X, res["label_ABC"].values, species, release, out, a.name, f"your labels '{a.positive}'")
+        else:
+            gene_report(X, res["ABC_call"].values.astype(int), species, release, out, a.name,
+                        f"predicted calls, p_ABC >= {a.threshold}")
 
 
 def domain_balance(parts, rng):
@@ -298,6 +379,8 @@ def cmd_adapt(a):
             "held_out_before": before, "held_out_after": after, "date": time.strftime("%Y-%m-%d")}]
         (rel2 / "manifest.json").write_text(json.dumps(man, indent=2, default=float))
         log(f"  extended pool + adapted model: {rel2}  (can be used as --release, or contributed back)")
+    if not a.no_genes:
+        gene_report(X, y, species, release, out, a.name, f"your labels '{a.positive}'")
     log(f"  done in {time.time() - t0:.0f} s")
 
 
@@ -314,11 +397,13 @@ def main():
         s.add_argument("--sample-col", default=None, help="obs column with donor / mouse / sample IDs")
         s.add_argument("--drop-col", default=None, help="obs column used to drop cells (e.g. your annotation)")
         s.add_argument("--drop-values", default="", help="comma-separated values of --drop-col to remove (e.g. Plasma)")
+        s.add_argument("--no-genes", action="store_true", help="skip the conserved / shared / unique gene report")
     p = sub.choices["predict"]
     p.add_argument("--model", default="LR", choices=list(MODEL_FILES))
     p.add_argument("--threshold", type=float, default=0.5)
     p.add_argument("--label-col", default=None, help="optional: score predictions against this label column")
     p.add_argument("--positive", default="ABC", help="value of --label-col that means ABC")
+    p.add_argument("--name", default="my_dataset", help="short name for your dataset (used in output file names)")
     d = sub.choices["adapt"]
     d.add_argument("--label-col", required=True); d.add_argument("--positive", default="ABC")
     d.add_argument("--model", default="auto", choices=["auto", "LR", "RBFSVM"])

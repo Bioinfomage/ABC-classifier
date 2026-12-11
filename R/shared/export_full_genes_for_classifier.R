@@ -8,12 +8,15 @@
 # =============================================================================
 suppressPackageStartupMessages({ library(Seurat); library(Matrix) })
 
-in_dir  <- "D:/ABC_Project/GSE233321_ABC/GSE233321_0826/workspace_checkpoints"   # folder with your .RData / .rds checkpoints
+in_file <- "D:/ABC_Project/GSE233321_ABC/GSE233321_0826/workspace_checkpoints/stage4_clustered_all5cohorts.RData"
+                                          # the checkpoint to export (set "" to search in_dir instead)
+in_dir  <- "D:/ABC_Project/GSE233321_ABC/GSE233321_0826/workspace_checkpoints"   # searched only if in_file is ""
 out_dir <- "D:/ABC_Project/GSE233321_ABC/full_genes_export"
 label_col <- "Final_annotations"          # the column holding B_ABC etc.
 
 # ---- 1. find the checkpoint that contains an annotated Seurat object ----
-files <- list.files(in_dir, pattern = "\\.(RData|rda|rds)$", full.names = TRUE, ignore.case = TRUE)
+files <- if (nzchar(in_file)) in_file else
+  list.files(in_dir, pattern = "\\.(RData|rda|rds)$", full.names = TRUE, ignore.case = TRUE)
 cat("Checkpoint files found:\n"); print(basename(files))
 pick <- NULL
 for (f in rev(files)) {                    # newest-named files last in the list -> try them first
@@ -33,8 +36,9 @@ if (is.null(pick)) stop("No Seurat object with column '", label_col, "' found in
                         " - set in_dir to the folder with your annotated object")
 
 # ---- 2. raw counts, all genes ----
-pick <- JoinLayers(pick)
-cnt  <- LayerData(pick, assay = DefaultAssay(pick), layer = "counts")
+if (inherits(pick[[DefaultAssay(pick)]], "Assay5")) pick <- JoinLayers(pick)   # Seurat v5 assays only
+cnt <- tryCatch(LayerData(pick, assay = DefaultAssay(pick), layer = "counts"),          # works for v4 and v5
+                error = function(e) GetAssayData(pick, assay = DefaultAssay(pick), slot = "counts"))
 cat(sprintf("Cells: %s | genes: %s\n", format(ncol(cnt), big.mark = ","), format(nrow(cnt), big.mark = ",")))
 if (nrow(cnt) < 10000) warning("Fewer than 10,000 genes - this may still be a variable-gene subset.")
 print(table(pick@meta.data[[label_col]]))

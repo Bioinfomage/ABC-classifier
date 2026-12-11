@@ -3,8 +3,8 @@
 **Paper:** *An adaptive classifier for age-associated B cells: nine models under platform, condition and
 species shift in single-cell data*
 
-**Kanmani**¹ and **Junting Ren**¹
-¹ Dalhousie University, Halifax, Nova Scotia, Canada · CSCI 6505 Machine Learning, course project (Fall 2026)
+**Kanmani** and **Junting Ren**  
+Dalhousie University, Halifax, Nova Scotia, Canada · CSCI 6505 Machine Learning, course project (Fall 2026)
 
 ---
 
@@ -147,9 +147,24 @@ collection shows which ABC genes are **conserved** across tissues, diseases, pla
 genes, including *Zeb2*, *Tbx21*, *Fcrl5* and *Zbtb32*, are shared by all four datasets) and which are
 **unique** to one setting.
 
+**The tool reports these genes for your dataset automatically**, whether you only test (`predict`) or adapt
+(`adapt`). It finds the genes higher in ABCs than in other B cells (same rules as the paper: Wilcoxon test,
+FDR < 0.05, log2 fold change > 0.25, expressed in ≥ 10 % of ABCs) and compares them with every dataset in the
+training pool:
+
+| Class | Meaning |
+|---|---|
+| **conserved** | ABC-up in your data **and** in all training-pool datasets |
+| **shared** | ABC-up in your data and in some pool datasets |
+| **unique** | ABC-up only in your data (your tissue, disease, platform or species) |
+
+Output: `abc_genes_<name>.csv` (every gene with its statistics and class) and `abc_genes_summary.txt`.
+With labels, ABC vs non-ABC comes from your labels; without labels, from the predicted calls (so treat it as
+a first look). Add `--name MyData` to name the files, or `--no-genes` to skip this step.
+
 | You want to… | What to do |
 |---|---|
-| **Find ABCs in your data** (no labels needed) | Download the release zip from the [Releases page](../../releases), then run `python python/abc_predict_adapt.py predict --release ABC-classifier_release_v1 --input your_bcells.h5ad --sample-col donor --out my_run`. You get an ABC probability for every cell and the ABC % per sample. |
+| **Find ABCs in your data** (no labels needed) | Download the release zip from the [Releases page](../../releases), then run `python python/abc_predict_adapt.py predict --release ABC-classifier_release_v1 --input your_bcells.h5ad --sample-col donor --out my_run`. You get an ABC probability for every cell, the ABC % per sample, and your dataset's ABC genes (conserved / unique, see below). Most data are unlabelled, so this is the usual starting point. |
 | **Make it work better on your data** (you can label some ABCs) | Run `abc_predict_adapt.py adapt ...` with your labelled cells. It holds out part of your samples, shows the score **before vs after** adaptation, and saves an adapted model for your data. |
 | **Make it better for everyone** | Add `--add-to-pool` and share the report, or your data if public, through a [new dataset issue](../../issues/new/choose). Contributed datasets enter the next release (pool v2, v3 …). See [`CONTRIBUTING.md`](CONTRIBUTING.md). |
 
@@ -290,7 +305,7 @@ Code: MIT License (see [`LICENSE`](LICENSE)). Data remain under the terms of the
 ## Acknowledgements
 
 This project was carried out for **CSCI 6505 Machine Learning** (Fall 2026), Faculty of Computer
-Science, Dalhousie University, taught by **Dr. Thomas Trappenberg**. It also supports one of the research
+Science, Dalhousie University, taught by **Dr. Thomas Trappenberg**, whom we thank for his guidance and feedback. It also supports one of the research
 focuses of the Laboratory for Cancer Biology, Metabolism and Immunotherapy (**Dr. Shashi Gujar**),
 Department of Pathology, Dalhousie University. Public data from the Tabula Muris Consortium, the Icahn
 School of Medicine at Mount Sinai (GSE334868), Osaka University (GSE307415) and the Sound Life cohort.
