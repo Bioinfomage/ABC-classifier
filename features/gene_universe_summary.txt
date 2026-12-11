@@ -1,0 +1,7 @@
+Date: 2026-12-10
+babelgene version: 22.9 (HGNC HCOP; min_support = 3, top = TRUE)
+Mouse genes shared by TMS, GSE334868, GSE307415: 15856
+Human genes (SoundLife): 33538
+One-to-one orthologue pairs (all): 16512
+One-to-one pairs present in all 4 datasets: 12284
+2,000-gene model genes retained: 1360

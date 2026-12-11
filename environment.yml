@@ -1,0 +1,21 @@
+# Python environment for the ML part of the analysis.
+# After your final run, pin exact versions with:
+#   conda env export --from-history > environment.yml      (packages you installed)
+#   pip freeze > requirements.txt                          (exact pip versions)
+name: abc-classifier
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - pillow
+  - joblib
+  - anndata
+  - h5py
+  - pip
+  - pip:
+      - shap      # Stage 5 (tree-model attribution)

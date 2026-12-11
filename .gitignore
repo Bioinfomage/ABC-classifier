@@ -1,0 +1,48 @@
+# ---- Data (too large / not ours to redistribute) ----
+data/
+ML_allgenes/
+processed/
+*.h5
+*.h5ad
+*.h5seurat
+*.rds
+*.RData
+*.Rdata
+*.rda
+*.mtx
+*.npz
+*.joblib
+*.loom
+*.bam
+*.bai
+*.csv.gz
+*.tar
+*.tar.gz
+
+# ---- Large per-cell predictions ----
+predictions/
+
+# ---- R / Python clutter ----
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.spyproject/
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- Keep small result tables, splits, features and figures ----
+!results/*.csv
+!results/*.json
+!results/*.txt
+!splits/*.txt
+!features/*.txt
+!features/*.csv
+!figures/*
