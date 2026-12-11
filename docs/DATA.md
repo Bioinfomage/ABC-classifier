@@ -12,11 +12,11 @@ each dataset was processed, so that every step can be repeated.
 | Source | AWS Open Data: `s3://czb-tabula-muris-senis/10x` (no sign-in needed) |
 | Reference | Tabula Muris Consortium (2020). A single-cell transcriptomic atlas characterizes ageing tissues in the mouse. *Nature*, 583, 590–595. |
 | Platform | 10x Genomics Chromium (3′), droplet, whole cells |
-| Libraries downloaded | 1 month: 10X_P5_11 · 3 months: 10X_P4_7, 10X_P7_6 · 18 months: MACA_18m_F_SPLEEN_50, 51 · 21 months: MACA_21m_F_SPLEEN_54, 55 · 24 months: MACA_24m_M_SPLEEN_58, 59 · 30 months: 10X_P1_10, 10X_P1_2, 10X_P2_1, 10X_P3_6 |
+| Libraries (age, sex) | 1 m M: 10X_P5_11 · 3 m M: 10X_P4_7 · 3 m F: 10X_P7_6 · 18 m F: MACA_18m_F_SPLEEN_50, 51 · 21 m F: MACA_21m_F_SPLEEN_54, 55 · 24 m M: MACA_24m_M_SPLEEN_58, 59 · 30 m M: 10X_P1_10, 10X_P1_2, 10X_P2_1, 10X_P3_6 |
 | Download script | `R/TMS/01_download_spleen_10x.sh` (and `01_download_spleen_10xmissing.sh` to resume) |
 | Files per library | `raw_gene_bc_matrices_h5.h5` (+ GENCODE vM19 matrix/barcodes/genes) |
-| Libraries in the ML input | 12 (see `results/dataset_split_summary.csv`) |
-| **To confirm** | Final age and sex of every cell in the ML input are read from the Seurat object metadata (`age`, `sex`) — not inferred from library names |
+| Libraries in the ML input | 13 (5 female, 8 male); all 13 contribute cells to both train and test |
+| Age / sex source | Seurat object metadata (`R/ML_allgenes_03_TMS_age_sex.R` → `python/08_tms_age_sex.py`); per-library map in `results/tms_library_age_sex.csv` |
 
 **Processing (R, Seurat v5):** ambient-RNA removal (SoupX), doublet removal (scDblFinder),
 QC filtering, normalisation (LogNormalize, 10,000), Harmony integration, clustering and
@@ -27,6 +27,28 @@ Naive/Follicular, IFN-responsive, Transitional/Immature, Plasma).
 **ML input:** `ML_input_split/ABC_train_*` (6,434 cells, 50 % ABC — ABC cells and an equal number of
 non-ABC cells) and `ABC_test_*` (4,604 cells, 17.5 % ABC). Label `ABC` = ABC cluster; `NONABC` = all
 other B populations including plasma cells.
+
+**Composition of the ML input by age and sex** (true metadata; `results/tms_composition_age_sex.csv`):
+
+| Age | Sex | Train cells | Train ABC | Test cells | Test ABC |
+|---|---|---|---|---|---|
+| 1 m | M | 347 | 5 | 328 | 1 |
+| 3 m | F | 524 | 3 | 658 | 0 |
+| 3 m | M | 240 | 11 | 428 | 2 |
+| 18 m | F | 992 | 271 | 862 | 68 |
+| 21 m | F | 2,362 | 1,843 | 862 | 464 |
+| 24 m | M | 290 | 114 | 290 | 39 |
+| 30 m | M | 1,679 | 970 | 1,176 | 230 |
+| **Total** | | **6,434** | **3,217** | **4,604** | **804** |
+
+Reference ABCs come almost entirely from aged mice: 99.4 % of training ABCs (3,198 / 3,217) are from
+18–30-month spleens, so young-versus-aged performance cannot be assessed within TMS (3 young ABCs in
+the test set). Sex is confounded with age and batch (18 m and 21 m libraries are female; 24 m and 30 m
+are male) and is not analysed separately.
+
+*Correction note:* an earlier version of `01_build_matrices.py` wrote `age = 3m` for all `10X_P*`
+libraries and `sex = F` for all TMS cells. These columns were metadata only (never model inputs);
+corrected tables are written to `TMS_*_obs_agefixed.csv` by `python/08_tms_age_sex.py`.
 
 ---
 

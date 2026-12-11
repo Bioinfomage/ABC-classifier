@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu Dec 10 18:19:02 2026
-
-@author: ia402785
-"""
-
 # =============================================================================
 # 00_fig_study_design.py — Figure 1: study design schematic (double column)
 #   Output: figures/Fig1_study_design.pdf / .png / .tiff
@@ -52,7 +45,7 @@ def panel(letter, x, y, title):
 panel("a", 2, 2, "Datasets and ABC reference labels")
 ds = [("TMS", "Tabula Muris Senis", "Training reference",
        ["10x scRNA-seq (3′), whole cells", "Mouse spleen, healthy ageing",
-        "3–24 months, female", "11,038 B cells (12 libraries)", "ABC label: clustering + markers"]),
+        "1–30 months, 5 F / 8 M libraries", "11,038 B cells (13 libraries)", "ABC label: clustering + markers"]),
       ("GSE334868", "GSE334868", "External test 1",
        ["10x Multiome, single nuclei", "Mouse spleen, untreated",
         "4 months, 3 F / 2 M", "8,987 B nuclei (5 mice)", "ABC label: cluster 9 (+ high-conf.)"]),

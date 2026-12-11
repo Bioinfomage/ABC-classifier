@@ -32,7 +32,7 @@ Nine classifiers are compared under identical settings, with three pre-specified
 
 | Dataset | Accession / source | Platform | Tissue / condition | Cells used | ABC reference label | Role |
 |---|---|---|---|---|---|---|
-| Tabula Muris Senis | `s3://czb-tabula-muris-senis/10x` (Tabula Muris Consortium, 2020) | 10x scRNA-seq (3′), whole cells | Mouse spleen, healthy ageing | 11,038 B cells (12 libraries) | Clustering + marker genes | Training |
+| Tabula Muris Senis | `s3://czb-tabula-muris-senis/10x` (Tabula Muris Consortium, 2020) | 10x scRNA-seq (3′), whole cells | Mouse spleen, healthy ageing, 1–30 months (5 F / 8 M libraries) | 11,038 B cells (13 libraries) | Clustering + marker genes | Training |
 | GSE334868 | GEO GSE334868 (SuperSeries GSE334870) | 10x Multiome, single nuclei | Mouse spleen, control, 4 months, 3 F / 2 M | 8,987 B nuclei (5 mice) | Cluster 9 (+ high-confidence subset) | External test 1 |
 | GSE307415 | GEO GSE307415 (Shirai et al., 2026) | 10x scRNA-seq (5′) + cell hashing | Mouse spleen, TLR7-induced lupus | 5,952 sorted cells | **FACS sort** (FoB / GCB / ABC / PB) | External test 2 |
 | Sound Life PBMC | *Source and accession to be confirmed* | 10x scRNA-seq | Human blood, 96 healthy donors, 25–65 y | 124,221 B cells | "B Atypical memory" annotation (+ marker-supported subset) | Cross-species test |
@@ -99,8 +99,9 @@ stratified bootstrap 95 % confidence intervals.
 ## Repository structure
 
 ```
-ABC-classifier-generalization/
+ABC-classifier/
 ├── README.md
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── CITATION.cff
 ├── environment.yml          # Python environment
@@ -123,8 +124,8 @@ see [`docs/DATA.md`](docs/DATA.md) for download instructions.
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/ABC-classifier-generalization.git
-cd ABC-classifier-generalization
+git clone https://github.com/<your-username>/ABC-classifier.git
+cd ABC-classifier
 conda env create -f environment.yml
 conda activate abc-classifier
 ```
@@ -146,6 +147,30 @@ R preprocessing → `python/01_build_matrices.py` → `02_stage1_TMS.py` → `03
 
 ---
 
+## Contribute a dataset
+
+**This classifier gets better the more varied its training data are.** In our experiments, adding a
+small part of a new dataset to training (*adaptive training*) improved recognition of ABCs in
+held-out mice from that dataset, without loss on the original data — but flexible models only
+benefited when every dataset was balanced for ABC vs non-ABC cells.
+
+We welcome additional single-cell or single-nucleus datasets with annotated ABCs (or the information
+needed to annotate them), especially:
+
+- **other tissues** (blood, bone marrow, lymph nodes, kidney, synovium),
+- **other conditions** (autoimmunity, infection, vaccination, ageing cohorts, cancer),
+- **other platforms** (10x 3′/5′, Multiome, CITE-seq, plate-based methods),
+- **human datasets** with ABC / DN2 / atypical memory B-cell labels, ideally protein-based (flow or CITE-seq).
+
+Each new dataset can be used in two ways: as an **independent test** of the current models, and as an
+**adaptation set** that makes the next model version more general. Contributors are acknowledged in
+the repository and in any resulting publication.
+
+**How:** open a [new dataset issue](../../issues/new/choose) or read [`CONTRIBUTING.md`](CONTRIBUTING.md)
+for the required format (gene symbols, log-normalised expression, ABC labels, donor/mouse IDs).
+
+---
+
 ## Citation
 
 If you use this code, please cite the repository (see [`CITATION.cff`](CITATION.cff)) and the
@@ -156,6 +181,9 @@ original datasets listed in [`docs/DATA.md`](docs/DATA.md).
 Code: MIT License (see [`LICENSE`](LICENSE)). Data remain under the terms of their original sources.
 
 ## Acknowledgements
+
+This project was carried out by Kanmani and Junting Ren for **CSCI 6505 Machine Learning** (Fall 2026),
+Faculty of Computer Science, Dalhousie University, taught by **Dr. Thomas Trappenberg**.
 
 Laboratory for Cancer Biology, Metabolism and Immunotherapy (Dr. Shashi Gujar), Department of
 Pathology, Dalhousie University. Public data from the Tabula Muris Consortium, the Icahn School
